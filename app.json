@@ -17,12 +17,12 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#FF640A"
+        "backgroundColor": "#111111"
       },
       "package": "com.anirudhkille.ezshopapp"
     },
     "androidStatusBar": {
-      "backgroundColor": "#FF640A",
+      "backgroundColor": "#111111",
       "barStyle": "light-content"
     },
     "web": {
