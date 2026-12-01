@@ -10,8 +10,8 @@ export const colors = {
   muted: "#8C8C8C",
   subtle: "#575757",
 
-  brand: "#FF640A",
-  brandGlow: "#FF843D",
+  brand: "#FFFFFF",
+  brandGlow: "#E5E5E5",
 
   destructive: "#E5484D",
   success: "#30A46C",
@@ -19,11 +19,11 @@ export const colors = {
 } as const;
 
 export const tagBadge: Record<string, { bg: string; fg: string }> = {
-  New: { bg: colors.brand, fg: "#FFFFFF" },
-  Hot: { bg: "#EF4444", fg: "#FFFFFF" },
-  Sale: { bg: "#22C55E", fg: "#0D0D0D" },
-  Limited: { bg: "#F5A524", fg: "#0D0D0D" },
-  "Best Seller": { bg: colors.brand, fg: "#FFFFFF" },
+  New: { bg: colors.brand, fg: "#0D0D0D" },
+  Hot: { bg: "#D30005", fg: "#FFFFFF" },
+  Sale: { bg: "#D30005", fg: "#FFFFFF" },
+  Limited: { bg: colors.surfaceRaised, fg: colors.foreground },
+  "Best Seller": { bg: colors.brand, fg: "#0D0D0D" },
 };
 
 export const fonts = {
