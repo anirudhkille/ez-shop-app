@@ -1,12 +1,12 @@
 import React from "react";
-import Svg, { Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
+import Svg, { Path, Rect } from "react-native-svg";
 
 interface BrandLogoProps {
   size?: number;
 }
 
 /**
- * The storefront mark: the orange-gradient tile with the white EZ glyph.
+ * The brand mark: a black tile with the white EZ glyph.
  *
  * It is drawn as SVG rather than shipped as a bitmap so the in-app logo, the
  * launcher icon and the web favicon all stay crisp at every size.
@@ -20,21 +20,7 @@ export const BrandLogo = ({ size = 32 }: BrandLogoProps) => (
     accessibilityRole="image"
     accessibilityLabel="EZ Shop"
   >
-    <Defs>
-      <LinearGradient
-        id="brandGradient"
-        x1="0"
-        y1="256"
-        x2="512"
-        y2="256"
-        gradientUnits="userSpaceOnUse"
-      >
-        <Stop stopColor="#FF640A" />
-        <Stop offset="1" stopColor="#FF843D" />
-      </LinearGradient>
-    </Defs>
-
-    <Rect width="512" height="512" rx="32" fill="url(#brandGradient)" />
+    <Rect width="512" height="512" rx="32" fill="#111111" />
 
     <Path
       d="M273.191 400C271.857 400 270.657 399.6 269.591 398.8C268.791 397.733 268.391 396.533 268.391 395.2V354.8C268.391 352.667 268.791 350.667 269.591 348.8L355.191 170.8C355.457 170 355.457 169.467 355.191 169.2C354.924 168.667 354.391 168.4 353.591 168.4H273.191C271.857 168.4 270.657 168 269.591 167.2C268.791 166.133 268.391 164.933 268.391 163.6V124.8C268.391 123.467 268.791 122.4 269.591 121.6C270.657 120.533 271.857 120 273.191 120H410.791C412.124 120 413.191 120.533 413.991 121.6C415.057 122.4 415.591 123.467 415.591 124.8V165.2C415.591 167.067 415.191 169.067 414.391 171.2L328.791 349.2C328.524 350 328.524 350.667 328.791 351.2C329.057 351.467 329.591 351.6 330.391 351.6H410.791C412.124 351.6 413.191 352.133 413.991 353.2C415.057 354 415.591 355.067 415.591 356.4V395.2C415.591 396.533 415.057 397.733 413.991 398.8C413.191 399.6 412.124 400 410.791 400H273.191Z"

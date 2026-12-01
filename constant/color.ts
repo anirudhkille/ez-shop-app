@@ -26,6 +26,9 @@ export const tagBadge: Record<string, { bg: string; fg: string }> = {
   "Best Seller": { bg: colors.brand, fg: "#0D0D0D" },
 };
 
+// Font substitutes for the monochrome design system: Barlow Condensed (display,
+// close to Jost/Futura) + Outfit (body, close to Inter). Proprietary fonts
+// are not used.
 export const fonts = {
   display: "BarlowCondensed_700Bold",
   displaySemiBold: "BarlowCondensed_600SemiBold",
