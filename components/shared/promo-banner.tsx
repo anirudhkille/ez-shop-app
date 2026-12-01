@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   ctaText: {
-    color: "#FFFFFF",
+    color: "#0D0D0D",
     letterSpacing: 1,
     textTransform: "uppercase",
   },

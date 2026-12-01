@@ -28,7 +28,7 @@ const solid: Record<BadgeTone, string> = {
 };
 
 const soft: Record<BadgeTone, { bg: string; fg: string }> = {
-  brand: { bg: "rgba(255,100,10,0.16)", fg: colors.brandGlow },
+  brand: { bg: colors.surfaceRaised, fg: colors.foreground },
   success: { bg: "rgba(48,164,108,0.16)", fg: "#4ADE80" },
   danger: { bg: "rgba(229,72,77,0.16)", fg: "#FF6B6B" },
   warning: { bg: "rgba(245,165,36,0.16)", fg: "#F5A524" },
