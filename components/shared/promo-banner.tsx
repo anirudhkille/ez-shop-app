@@ -1,7 +1,6 @@
 import React from "react";
 import { View, StyleSheet, TouchableOpacity, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
 
 import Text from "@/components/ui/text";
 import Badge from "@/components/ui/badge";
@@ -17,9 +16,9 @@ interface Props {
  *
  * The copy used to run out past the scrim and land on top of the product
  * photography, which is why the body text was unreadable against the shoes.
- * The scrim is now a two-axis gradient that stays opaque for the whole width
- * of the text column, and the block is shorter so it no longer dominates the
- * feed before the first shelf of products.
+ * A flat ink scrim keeps the text column legible without decorative effects,
+ * and the block is shorter so it no longer dominates the feed before the
+ * first shelf of products.
  */
 export default function PromoBanner({ onPress }: Props) {
   const { width } = useWindowDimensions();
@@ -40,20 +39,7 @@ export default function PromoBanner({ onPress }: Props) {
         cachePolicy="memory-disk"
       />
 
-      <LinearGradient
-        colors={["rgba(11,11,11,1)", "rgba(11,11,11,0.9)", "rgba(11,11,11,0)"]}
-        locations={[0, 0.52, 1]}
-        start={{ x: 0, y: 0.5 }}
-        end={{ x: 1, y: 0.5 }}
-        style={StyleSheet.absoluteFill}
-      />
-
-      <LinearGradient
-        colors={["transparent", "rgba(11,11,11,0.55)"]}
-        start={{ x: 0.5, y: 0 }}
-        end={{ x: 0.5, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
+      <View style={styles.scrim} />
 
       <View style={styles.content}>
         <Badge label="Limited edition drop" tone="brand" variant="soft" />
@@ -86,6 +72,14 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     justifyContent: "center",
   },
+  scrim: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundColor: "rgba(11,11,11,0.62)",
+  },
   content: {
     paddingHorizontal: 20,
     paddingVertical: 20,
@@ -104,7 +98,7 @@ const styles = StyleSheet.create({
   },
   cta: {
     alignSelf: "flex-start",
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     backgroundColor: colors.brand,
     paddingHorizontal: 16,
     paddingVertical: 11,

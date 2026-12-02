@@ -264,7 +264,7 @@ the brand's commerce system is built on a single, almost violently simple idea: 
 
 The result is a layout that feels physical — campaign hero, product grid, sport tile, footer — stacked like a printed catalog rather than animated like a typical SaaS landing page. Density is high but never crowded, because the system relies on three relentless devices: square or near-square 1:1 product imagery on `{colors.soft-cloud}`, pill-shaped black CTAs (`{rounded.full}`) anchoring every actionable surface, and a tight 8px-base spacing scale that keeps cards and filters mathematically aligned across PLP, PDP, and editorial pages.
 
-Across `/men`, the trail-running listing, the Zegama PDP, `/membership`, and Jordan Golf, the same chrome appears in identical proportions — only the photography and copy change. That is the system's signature: maximum editorial expression in the imagery, maximum mechanical restraint everywhere else.
+Across `/men`, the trail-running listing, the trail PDP, `/membership`, and a partner collection, the same chrome appears in identical proportions — only the photography and copy change. That is the system's signature: maximum editorial expression in the imagery, maximum mechanical restraint everywhere else.
 
 **Key Characteristics:**
 - Editorial campaign hero with `{typography.display-campaign}` (the brand Futura ND, 96px, line-height 0.9, uppercase) burned directly into full-bleed photography
@@ -277,7 +277,7 @@ Across `/men`, the trail-running listing, the Zegama PDP, `/membership`, and Jor
 
 ## Colors
 
-> **Source pages:** `/men` (primary), `/w/mens-acg-trail-running-shoes-…`, `/t/acg-zegama-…`, `/membership`, `/w/jordan-golf-…`. The chrome palette is identical across all five — only photography varies.
+> **Source pages:** `/men` (primary), `/w/mens-trail-running-shoes-…`, `/t/trail-collection-…`, `/membership`, `/w/partner-collection-…`. The chrome palette is identical across all five — only photography varies.
 
 ### Brand & Accent
 - **the brand Black** (`{colors.ink}` — `#111111`): The brand's only "color." It is the primary CTA, the swatch dot, the active filter chip, the campaign overlay, the headline color, and the body text. When the brand wants to assert anything, it goes black.
@@ -305,12 +305,12 @@ Across `/men`, the trail-running listing, the Zegama PDP, `/membership`, and Jor
 
 ### Category Accents (sport / collection chips)
 These appear sparingly — almost exclusively as small chip backgrounds, swatch dots, or category illustrations in editorial tiles. They are never used as text or primary CTA color.
-- **Accent Pink** (`{colors.accent-pink}` — `#ed1aa0`): SKIMS / women's collection moments.
+- **Accent Pink** (`{colors.accent-pink}` — `#ed1aa0`): Women's collection moments.
 - **Accent Pink Soft** (`{colors.accent-pink-soft}` — `#ffb0dd`): Soft tinting on member-experience tiles.
 - **Accent Purple Soft** (`{colors.accent-purple-soft}` — `#beaffd`): Editorial swatch dot, soft category chip.
 - **Accent Purple Pale** (`{colors.accent-purple-pale}` — `#d6d1ff`): Lightest soft-tile fill.
 - **Accent Teal** (`{colors.accent-teal}` — `#0a7281`): Trail / outdoor / ACG editorial accent in lockups.
-- **Accent Pink Deep** (`{colors.accent-pink-deep}` — `#4c012d`): Deepest editorial overlay tint, used as wash on heritage / Jordan tiles.
+- **Accent Pink Deep** (`{colors.accent-pink-deep}` — `#4c012d`): Deepest editorial overlay tint, used as wash on heritage / partner tiles.
 
 ## Typography
 
@@ -473,7 +473,7 @@ Depth in the brand's system comes entirely from photography, not from CSS effect
 
 **`primary-nav`** — main navigation
 - Background `{colors.canvas}`, text `{colors.ink}`, type `{typography.body-strong}` for nav links, height 56–64px, rounded `{rounded.none}`.
-- Layout: the brand swoosh logo at left (32×32), centered nav row ("New & Featured · Men · Women · Kids · Jordan · the brand SKIMS · Sport"), right cluster (search pill, wishlist heart icon, bag icon).
+- Layout: the brand mark at left (32×32), centered nav row ("New & Featured · Men · Women · Kids · Collaborations · Sport"), right cluster (search pill, wishlist heart icon, bag icon).
 - The active section gets a 2px-bottom underline in `{colors.ink}` — no background fill.
 
 **Sub-nav strip** (PLP) — appears under primary nav with breadcrumb + sort + hide-filters controls.
@@ -482,7 +482,7 @@ Depth in the brand's system comes entirely from photography, not from CSS effect
 - Right: "Hide Filters" toggle + "Sort By: …" dropdown — both in `{typography.button-md}` with chevron icons.
 
 **Top Nav (Mobile)**
-- Hamburger menu icon (left), the brand swoosh (center), search + bag icons (right).
+- Hamburger menu icon (left), the brand mark (center), search + bag icons (right).
 - Search pill collapses into an icon-only button at narrow widths; tapping expands a full-width overlay search pill with `{rounded.md}`.
 - Primary nav collapses into a full-height drawer that slides in from the left, listing nav rows top-down with `{spacing.xl}` vertical padding.
 
@@ -544,7 +544,7 @@ Depth in the brand's system comes entirely from photography, not from CSS effect
 All interactive elements meet WCAG AAA (44×44px minimum). Pills (`{component.button-primary}`, `{component.button-secondary}`) sit at 48px height with 32px horizontal padding. Icon-circular buttons (`{component.button-icon-circular}`) sit at 40px — the brand's PDP carousel paddle and wishlist heart sit just under AAA but above AA at 40×40, with hit-target padding extending the tappable area to 48px+. Filter-chip pills are 40px height with 16px padding.
 
 ### Collapsing Strategy
-- **Primary nav:** desktop center cluster → mobile drawer triggered by hamburger at left of the swoosh.
+- **Primary nav:** desktop center cluster → mobile drawer triggered by hamburger at left of the brand mark.
 - **PLP grid:** 3-up → 2-up → 1-up at 1023, 599, and below; gutters drop from `{spacing.sm}` to `{spacing.xs}` on mobile.
 - **Filter sidebar:** 220px fixed → "Hide Filters" toggle → off-canvas full-screen filter drawer at mobile.
 - **Sport rail:** desktop horizontal scroll with ~5 visible → mobile horizontal scroll with ~1.5 visible (peek-next-card pattern).

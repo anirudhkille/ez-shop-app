@@ -16,7 +16,6 @@ export const colors = {
   subtle: "#9E9EA0",
 
   brand: "#111111",
-  brandGlow: "#39393B",
 
   destructive: "#D30005",
   success: "#007D48",
@@ -42,8 +41,9 @@ export const fonts = {
 } as const;
 
 export const radius = {
-  md: 12,
-  lg: 16,
-  xl: 24,
+  sm: 18,
+  md: 24,
+  lg: 30,
+  xl: 30,
   pill: 999,
 } as const;

@@ -33,9 +33,9 @@ export default function Button({
   accessibilityLabel,
 }: ButtonProps) {
   const inert = loading || disabled;
-  // A primary button at 40% opacity turns muddy brown on this palette, which
-  // is why the disabled newsletter CTA looked broken. Swap the fill for a
-  // neutral surface instead of fading a saturated orange.
+  // A primary button at 40% opacity turns muddy on this palette, which is why
+  // the disabled newsletter CTA looked broken. Swap the fill for a neutral
+  // surface instead of fading the ink fill.
   const inertPrimary = inert && variant === "primary";
 
   return (
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     flexShrink: 0,
   },
   /**
