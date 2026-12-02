@@ -405,7 +405,7 @@ export default function ProductDetail() {
           accessibilityRole="button"
           accessibilityLabel="Go back"
         >
-          <ChevronLeftIcon color={colors.foreground} size={24} />
+          <ChevronLeftIcon color="#FFFFFF" size={24} />
         </TouchableOpacity>
       </Container>
     </>
@@ -483,8 +483,8 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   wishlistBtnActive: {
-    borderColor: "rgba(255,100,10,0.45)",
-    backgroundColor: "rgba(255,100,10,0.12)",
+    borderColor: colors.brand,
+    backgroundColor: colors.surfaceRaised,
   },
 
   priceRow: {

@@ -93,12 +93,13 @@ const styles = StyleSheet.create({
     maxWidth: 232,
   },
   title: {
-    color: colors.foreground,
+    color: "#FFFFFF",
     lineHeight: 31,
     letterSpacing: 0.4,
     textTransform: "uppercase",
   },
   body: {
+    color: "#D4D4D4",
     lineHeight: 18,
   },
   cta: {
@@ -110,7 +111,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   ctaText: {
-    color: "#0D0D0D",
+    color: "#FFFFFF",
     letterSpacing: 1,
     textTransform: "uppercase",
   },

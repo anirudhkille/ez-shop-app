@@ -439,7 +439,7 @@ const styles = StyleSheet.create({
   },
   labelChipActive: {
     borderColor: colors.brand,
-    backgroundColor: "rgba(255,100,10,0.1)",
+    backgroundColor: colors.surfaceRaised,
   },
   pair: {
     flexDirection: "row",

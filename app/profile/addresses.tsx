@@ -84,7 +84,7 @@ export default function Addresses() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.actionBtn, { borderColor: "rgba(229,72,77,0.5)" }]}
+            style={[styles.actionBtn, { borderColor: "rgba(211,0,5,0.45)" }]}
             onPress={() => handleDelete(item._id)}
             activeOpacity={0.7}
             accessibilityRole="button"

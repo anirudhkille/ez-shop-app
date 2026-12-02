@@ -29,19 +29,19 @@ const solid: Record<BadgeTone, string> = {
 
 const soft: Record<BadgeTone, { bg: string; fg: string }> = {
   brand: { bg: colors.surfaceRaised, fg: colors.foreground },
-  success: { bg: "rgba(48,164,108,0.16)", fg: "#4ADE80" },
-  danger: { bg: "rgba(229,72,77,0.16)", fg: "#FF6B6B" },
-  warning: { bg: "rgba(245,165,36,0.16)", fg: "#F5A524" },
-  info: { bg: "rgba(59,130,246,0.16)", fg: "#60A5FA" },
+  success: { bg: "rgba(0,125,72,0.10)", fg: colors.success },
+  danger: { bg: "rgba(211,0,5,0.10)", fg: colors.destructive },
+  warning: { bg: "rgba(180,83,9,0.12)", fg: colors.warning },
+  info: { bg: "rgba(17,81,255,0.10)", fg: "#1151FF" },
   neutral: { bg: colors.surfaceRaised, fg: colors.muted },
 };
 
 /** Text colours that stay legible on the saturated fills above. */
 const onSolid: Record<BadgeTone, string> = {
   brand: "#FFFFFF",
-  success: "#08130D",
+  success: "#FFFFFF",
   danger: "#FFFFFF",
-  warning: "#1A1200",
+  warning: "#FFFFFF",
   info: "#FFFFFF",
   neutral: colors.foreground,
 };

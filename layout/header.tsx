@@ -60,7 +60,7 @@ export default function Header({ title, transparent = false }: HeaderProps) {
                 : { paddingLeft: 8 }
             }
           >
-            <ChevronLeftIcon color={colors.foreground} size={transparent ? 24 : 28} />
+            <ChevronLeftIcon color={transparent ? "#FFFFFF" : colors.foreground} size={transparent ? 24 : 28} />
           </TouchableOpacity>
         ),
         headerStyle: { backgroundColor: transparent ? "transparent" : colors.background },

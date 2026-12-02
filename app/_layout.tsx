@@ -99,7 +99,7 @@ export default function RootLayout() {
 
   const app = (
     <QueryClientProvider client={queryClient}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
       <Stack
         screenOptions={{
           headerTitleAlign: "center",

@@ -151,9 +151,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255,100,10,0.12)",
+    backgroundColor: colors.surfaceRaised,
     borderWidth: 1,
-    borderColor: "rgba(255,100,10,0.3)",
+    borderColor: colors.border,
     marginBottom: 6,
   },
   eyebrow: {
