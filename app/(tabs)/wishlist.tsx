@@ -71,7 +71,7 @@ export default function Wishlist() {
                   accessibilityRole="button"
                   accessibilityLabel={`Remove ${item.name} from wishlist`}
                 >
-                  <HeartIcon color={colors.brand} fill={colors.brand} size={16} />
+                  <HeartIcon color="#FFFFFF" fill="#FFFFFF" size={16} />
                 </TouchableOpacity>
               }
             />

@@ -1,31 +1,30 @@
+/**
+ * Light design tokens, aligned with the admin app and DESIGN.md: white canvas,
+ * ink text, a single soft-cloud neutral surface, hairline borders, and one
+ * black CTA colour. Semantic accents are reserved for pricing and status.
+ */
 export const colors = {
-  background: "#0D0D0D",
-  surface: "#141414",
-  surfaceRaised: "#1A1A1A",
+  background: "#FFFFFF",
+  surface: "#F5F5F5",
+  surfaceRaised: "#EDEDED",
 
-  border: "#262626",
-  borderStrong: "#383838",
+  border: "#E5E5E5",
+  borderStrong: "#CACACB",
 
-  foreground: "#F4F4F4",
-  muted: "#8C8C8C",
-  subtle: "#575757",
+  foreground: "#111111",
+  muted: "#707072",
+  subtle: "#9E9EA0",
 
-  brand: "#FF640A",
-  brandGlow: "#FF843D",
+  brand: "#111111",
 
-  destructive: "#E5484D",
-  success: "#30A46C",
-  warning: "#F5A524",
+  destructive: "#D30005",
+  success: "#007D48",
+  warning: "#B45309",
 } as const;
 
-export const tagBadge: Record<string, { bg: string; fg: string }> = {
-  New: { bg: colors.brand, fg: "#FFFFFF" },
-  Hot: { bg: "#EF4444", fg: "#FFFFFF" },
-  Sale: { bg: "#22C55E", fg: "#0D0D0D" },
-  Limited: { bg: "#F5A524", fg: "#0D0D0D" },
-  "Best Seller": { bg: colors.brand, fg: "#FFFFFF" },
-};
-
+// Font substitutes for the monochrome design system: Barlow Condensed (display,
+// close to Jost/Futura) + Outfit (body, close to Inter). Proprietary fonts
+// are not used.
 export const fonts = {
   display: "BarlowCondensed_700Bold",
   displaySemiBold: "BarlowCondensed_600SemiBold",
@@ -42,8 +41,9 @@ export const fonts = {
 } as const;
 
 export const radius = {
-  md: 12,
-  lg: 16,
-  xl: 24,
+  sm: 18,
+  md: 24,
+  lg: 30,
+  xl: 30,
   pill: 999,
 } as const;

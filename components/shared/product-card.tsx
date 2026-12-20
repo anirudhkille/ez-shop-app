@@ -28,8 +28,8 @@ const TAG_TONE: Record<string, BadgeTone> = {
   New: "brand",
   "Best Seller": "brand",
   Hot: "danger",
-  Sale: "success",
-  Limited: "warning",
+  Sale: "danger",
+  Limited: "neutral",
   Trending: "neutral",
 };
 
