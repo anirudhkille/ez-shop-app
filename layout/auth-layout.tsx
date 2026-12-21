@@ -20,7 +20,7 @@ type AuthLayoutProps = {
   description: string;
   /** Muted lead-in, e.g. "Don't have an account?". */
   prompt: string;
-  /** Orange action, e.g. "Create account". */
+  /** Primary action, e.g. "Create account". */
   action: string;
   href: "/login" | "/signup";
 };

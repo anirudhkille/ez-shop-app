@@ -44,10 +44,7 @@
       "expo-font",
       "expo-image",
       "expo-secure-store",
-      [
-        "@stripe/stripe-react-native",
-        {}
-      ],
+      ["@stripe/stripe-react-native", {}],
       "@react-native-google-signin/google-signin"
     ],
     "experiments": {

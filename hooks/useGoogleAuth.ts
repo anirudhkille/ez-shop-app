@@ -82,8 +82,7 @@ export const useGoogleLogin = () => {
         if (code === "CONFIGURATION_NOT_FOUND" || code === "INVALID_CLIENT") {
           Toast.show({
             type: "error",
-            text1:
-              "Google sign-in is not configured on this build. Contact support.",
+            text1: "Google sign-in is not configured on this build. Contact support.",
           });
           return;
         }

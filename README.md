@@ -22,7 +22,7 @@
 
 EZ Shop is an Expo + React Native storefront client for a separately hosted e-commerce
 API. It ships a complete shopping flow — authentication, catalogue discovery, product
-details, wishlist, cart, checkout and order history — in a dark, orange-accented UI
+details, wishlist, cart, checkout and order history — in a light, monochrome UI
 with custom typography and shared design tokens.
 
 The app runs from a single TypeScript codebase on iOS, Android and the web, uses
@@ -85,8 +85,8 @@ Expo Router's typed file-based routes, and keeps server state in TanStack Query.
 | Forms          | React Hook Form + Zod                                                |
 | Networking     | `fetch` wrapper with bearer auth and refresh-token rotation          |
 | Secure storage | `expo-secure-store` (falls back to `localStorage` on web)            |
-| Media          | `expo-image`, `expo-linear-gradient`, `react-native-svg`             |
-| Payments       | Stripe PaymentSheet via `@stripe/stripe-react-native`                 |
+| Media          | `expo-image`, `react-native-svg`                                     |
+| Payments       | Stripe PaymentSheet via `@stripe/stripe-react-native`                |
 | Auth provider  | Native Google Sign-In and email OTP                                  |
 | Feedback       | `react-native-toast-message`, custom skeleton/empty-state components |
 | Tooling        | Oxlint, Prettier, GitHub Actions                                     |
@@ -176,10 +176,14 @@ EAS injects this variable per build profile (see `eas.json`).
 | `npm run lint`         | Run Oxlint.                               |
 | `npm run lint:fix`     | Run Oxlint and apply safe fixes.          |
 | `npm run typecheck`    | Run `tsc --noEmit` across the project.    |
+| `npm test`             | Run the Jest suite.                       |
+| `npm run test:watch`   | Run Jest in watch mode.                   |
 | `npm run format`       | Format the repository with Prettier.      |
 | `npm run format:check` | Check formatting without writing changes. |
 
-There is currently no automated test script or test suite configured.
+The test suite uses `jest-expo` and covers the API client, the assistant SSE
+parser and the formatting helpers. Tests live next to the code as
+`*.test.ts` files.
 
 ## Project structure
 
@@ -284,11 +288,13 @@ displayed in INR.
 ```bash
 npm run lint
 npm run typecheck
+npm test
 npm run format:check
 ```
 
-GitHub Actions runs lint and TypeScript checks on pushes to `main` and `develop`, and
-on pull requests targeting `main` (`.github/workflows/ci.yml`).
+GitHub Actions runs lint, TypeScript checks and the Jest suite on pushes to
+`main` and `develop`, and on pull requests targeting `main`
+(`.github/workflows/ci.yml`).
 
 ### Secret scanning
 
