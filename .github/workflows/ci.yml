@@ -35,3 +35,6 @@ jobs:
 
       - name: TypeScript check
         run: npm run typecheck
+
+      - name: Test
+        run: npm test
