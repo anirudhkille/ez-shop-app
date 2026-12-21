@@ -110,4 +110,21 @@ describe("streamShoppingAssistant", () => {
       streamShoppingAssistant([{ role: "user", content: "hi" }], handlers())
     ).rejects.toThrow("The assistant is unavailable right now. Please try again.");
   });
+
+  it("turns transport failures into a connection message", async () => {
+    fetchMock.mockRejectedValueOnce(new TypeError("Network request failed"));
+
+    await expect(
+      streamShoppingAssistant([{ role: "user", content: "hi" }], handlers())
+    ).rejects.toThrow("Could not reach the assistant. Check your connection and try again.");
+  });
+
+  it("rethrows aborts unchanged", async () => {
+    const abort = Object.assign(new Error("Aborted"), { name: "AbortError" });
+    fetchMock.mockRejectedValueOnce(abort);
+
+    await expect(
+      streamShoppingAssistant([{ role: "user", content: "hi" }], handlers())
+    ).rejects.toBe(abort);
+  });
 });

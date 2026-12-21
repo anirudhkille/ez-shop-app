@@ -97,6 +97,9 @@ export async function streamShoppingAssistant(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ messages }),
     signal: handlers.signal,
+  }).catch((error: unknown) => {
+    if (error instanceof Error && error.name === "AbortError") throw error;
+    throw new Error("Could not reach the assistant. Check your connection and try again.");
   });
 
   if (!response.ok) {

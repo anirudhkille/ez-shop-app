@@ -131,7 +131,7 @@ export function AssistantMessageBubble({
       <View style={styles.assistantContent}>
         {message.content ? (
           <View style={[styles.bubble, message.error && styles.errorBubble]}>
-            <Text size={14} style={styles.messageText}>
+            <Text size={14} style={styles.messageText} accessibilityLiveRegion="polite">
               {message.content}
             </Text>
           </View>

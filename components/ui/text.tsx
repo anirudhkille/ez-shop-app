@@ -17,6 +17,8 @@ type TextProps = {
   variant?: "display" | "displaySemi" | "body";
   numberOfLines?: number;
   style?: TextStyle | TextStyle[];
+  accessibilityLabel?: string;
+  accessibilityLiveRegion?: "none" | "polite" | "assertive";
 };
 
 const toneColor: Record<TextTone, string> = {
@@ -64,6 +66,8 @@ function Text({
   variant = "body",
   numberOfLines,
   style,
+  accessibilityLabel,
+  accessibilityLiveRegion,
 }: TextProps) {
   const key: keyof typeof familyStyles =
     variant === "display"
@@ -85,6 +89,8 @@ function Text({
   return (
     <RNText
       numberOfLines={numberOfLines}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityLiveRegion={accessibilityLiveRegion}
       style={[familyStyle, { fontSize: size, textAlign: align, color: toneColor[color] }, style]}
     >
       {children}
