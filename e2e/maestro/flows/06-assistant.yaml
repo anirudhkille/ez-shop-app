@@ -1,0 +1,30 @@
+appId: host.exp.exponent
+---
+# Runs after 01-login: the session is already active.
+- runFlow:
+    when:
+      visible: "EZ SHOP ASSISTANT"
+    commands:
+      - tapOn: "Close assistant"
+- tapOn: "Open AI shopping assistant"
+- extendedWaitUntil:
+    visible: "EZ SHOP ASSISTANT"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Clear chat"
+    commands:
+      - tapOn: "Clear chat"
+- extendedWaitUntil:
+    visible: "HOW CAN I HELP?"
+    timeout: 20000
+- tapOn: "Message the shopping assistant"
+- eraseText: 200
+- inputText: "Do you have running shoes?"
+- hideKeyboard
+- tapOn: "Send message"
+- extendedWaitUntil:
+    notVisible: "Stop response"
+    timeout: 120000
+- tapOn: "Close assistant"
+- assertVisible: "Open AI shopping assistant"

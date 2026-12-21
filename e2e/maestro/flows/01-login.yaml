@@ -1,0 +1,25 @@
+appId: host.exp.exponent
+---
+# Idempotent: logs in only when the login screen is showing, so the suite can
+# run against an already-authenticated session.
+- extendedWaitUntil:
+    visible: "WELCOME BACK|Home"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "WELCOME BACK"
+    commands:
+      - tapOn: "you@example.com"
+      - inputText: ${E2E_EMAIL}
+      - tapOn: "Enter your password"
+      - inputText: ${E2E_PASSWORD}
+      - hideKeyboard
+      - tapOn: "LOGIN"
+      - extendedWaitUntil:
+          visible: "Home"
+          timeout: 45000
+- assertVisible: "Home"
+- assertVisible: "Shop"
+- assertVisible: "Wishlist"
+- assertVisible: "Cart"
+- assertVisible: "Profile"

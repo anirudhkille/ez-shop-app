@@ -1,0 +1,12 @@
+appId: host.exp.exponent
+---
+# Runs after 01-login: the session is already active.
+- tapOn: "Profile"
+- extendedWaitUntil:
+    visible: "Account"
+    timeout: 30000
+- assertVisible: "Personal details"
+- assertVisible: "My orders"
+- assertVisible: "Saved addresses"
+- assertVisible: "Change password"
+- assertVisible: "Log out"

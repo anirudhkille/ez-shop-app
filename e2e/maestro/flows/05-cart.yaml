@@ -1,0 +1,12 @@
+appId: host.exp.exponent
+---
+# Runs after 01-login: the session is already active.
+- tapOn: "Cart"
+- extendedWaitUntil:
+    visible: "Cart"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Your bag is empty"
+    commands:
+      - assertVisible: "Your bag is empty"

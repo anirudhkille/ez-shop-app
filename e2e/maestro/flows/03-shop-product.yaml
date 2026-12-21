@@ -1,0 +1,24 @@
+appId: host.exp.exponent
+---
+# Runs after 01-login: the session is already active.
+- tapOn: "Shop"
+- extendedWaitUntil:
+    visible: "Search products"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: ".* rupees.*"
+    timeout: 60000
+- tapOn: ".* rupees.*"
+- extendedWaitUntil:
+    visible: "Add to cart"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Add to cart"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Add to cart"
+- assertVisible: "Choose a size first"
+- back
+- extendedWaitUntil:
+    visible: "Search products"
+    timeout: 20000

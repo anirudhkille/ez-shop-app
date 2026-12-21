@@ -1,0 +1,16 @@
+appId: host.exp.exponent
+---
+# Runs after 01-login: the session is already active. Assert on content that is
+# present wherever the home feed is scrolled; swipe gestures are avoided because
+# the emulator uses gesture navigation.
+- tapOn:
+    point: "10%,92%"
+- extendedWaitUntil:
+    visible: ".* rupees.*"
+    timeout: 30000
+- tapOn: "Shop"
+- extendedWaitUntil:
+    visible: "Search products"
+    timeout: 30000
+- tapOn:
+    point: "10%,92%"
