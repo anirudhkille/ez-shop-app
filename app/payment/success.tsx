@@ -11,6 +11,7 @@ import { CircleCheckIcon } from "@/assets/icons/circle-check-icon";
 import { CircleXIcon } from "@/assets/icons/circle-x-icon";
 import { colors } from "@/constant/color";
 import { useOrderByIdQuery } from "@/hooks/useOrders";
+import { queryKeys } from "@/lib/queryKeys";
 
 /**
  * Shown after PaymentSheet succeeds. The client is never trusted to confirm a
@@ -26,7 +27,7 @@ export default function PaymentSuccess() {
   const reference = orderId ? `#${orderId.slice(-8).toUpperCase()}` : "";
 
   useEffect(() => {
-    queryClient.invalidateQueries({ queryKey: ["cart"] });
+    queryClient.invalidateQueries({ queryKey: queryKeys.cart() });
     queryClient.invalidateQueries({ queryKey: ["orders"] });
   }, [queryClient]);
 

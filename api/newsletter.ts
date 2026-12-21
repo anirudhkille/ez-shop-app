@@ -1,8 +1,8 @@
 import { apiClient } from "./client";
-import { IApiResponse } from "@/types/api";
+import { ApiResponse } from "@/types/api";
 
 export const subscribeNewsletter = (email: string) =>
-  apiClient<IApiResponse>("/newsletter", {
+  apiClient<ApiResponse>("/newsletter", {
     method: "POST",
     body: JSON.stringify({ email }),
   });

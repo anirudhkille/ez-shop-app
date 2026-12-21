@@ -8,13 +8,14 @@ import {
   getCartItemCount,
 } from "@/api/cart";
 import { useAuthStore } from "@/store/auth";
+import { queryKeys } from "@/lib/queryKeys";
 
 const useToken = () => useAuthStore((s) => s.token);
 
 export const useCartQuery = () => {
   const token = useToken();
   return useQuery({
-    queryKey: ["cart"],
+    queryKey: queryKeys.cart(),
     queryFn: () => getCart(token),
     enabled: !!token,
   });
@@ -23,7 +24,7 @@ export const useCartQuery = () => {
 export const useCartItemCountQuery = () => {
   const token = useToken();
   return useQuery({
-    queryKey: ["cart", "count"],
+    queryKey: queryKeys.cartCount(),
     queryFn: () => getCartItemCount(token),
     enabled: !!token,
   });

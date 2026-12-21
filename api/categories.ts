@@ -1,4 +1,4 @@
 import { apiClient } from "./client";
-import { IApiResponse, ICategory } from "@/types/api";
+import { ApiResponse, Category } from "@/types/api";
 
-export const getCategories = () => apiClient<IApiResponse<ICategory[]>>("/category");
+export const getCategories = () => apiClient<ApiResponse<Category[]>>("/category");

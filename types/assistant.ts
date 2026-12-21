@@ -1,4 +1,4 @@
-export type TAssistantProduct = {
+export type AssistantProduct = {
   _id: string;
   name: string;
   slug: string;
@@ -14,40 +14,40 @@ export type TAssistantProduct = {
   sizes: string[];
 };
 
-export type TAssistantMessage = {
+export type AssistantMessage = {
   id: string;
   role: "user" | "assistant";
   content: string;
-  products?: TAssistantProduct[];
+  products?: AssistantProduct[];
   error?: boolean;
 };
 
-export type TAssistantChatMessage = {
+export type AssistantChatMessage = {
   role: "user" | "assistant";
   content: string;
 };
 
-export type TAssistantMetaEvent = {
-  products: TAssistantProduct[];
+export type AssistantMetaEvent = {
+  products: AssistantProduct[];
 };
 
-export type TAssistantTokenEvent = {
+export type AssistantTokenEvent = {
   text: string;
 };
 
-export type TAssistantDoneEvent = {
+export type AssistantDoneEvent = {
   text: string;
 };
 
-export type TAssistantErrorEvent = {
+export type AssistantErrorEvent = {
   message: string;
   code?: string;
 };
 
-export type TAssistantStreamHandlers = {
+export type AssistantStreamHandlers = {
   signal?: AbortSignal;
-  onMeta?: (event: TAssistantMetaEvent) => void;
-  onToken?: (event: TAssistantTokenEvent) => void;
-  onDone?: (event: TAssistantDoneEvent) => void;
-  onError?: (event: TAssistantErrorEvent) => void;
+  onMeta?: (event: AssistantMetaEvent) => void;
+  onToken?: (event: AssistantTokenEvent) => void;
+  onDone?: (event: AssistantDoneEvent) => void;
+  onError?: (event: AssistantErrorEvent) => void;
 };

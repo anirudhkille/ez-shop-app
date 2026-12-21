@@ -8,6 +8,7 @@ import Header from "@/layout/header";
 import Input from "@/components/ui/input";
 import Button from "@/components/ui/button";
 import { useUpdatePasswordMutation } from "@/hooks/useUser";
+import { errorMessage } from "@/lib/errors";
 
 export default function ChangePassword() {
   const router = useRouter();
@@ -38,9 +39,12 @@ export default function ChangePassword() {
           Toast.show({ type: "success", text1: "Password updated" });
           router.back();
         },
-        onError: (err: any) =>
-          Toast.show({ type: "error", text1: err?.message || "Could not update your password" }),
-      },
+        onError: (err: unknown) =>
+          Toast.show({
+            type: "error",
+            text1: errorMessage(err, "Could not update your password"),
+          }),
+      }
     );
   };
 

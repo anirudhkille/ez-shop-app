@@ -1,12 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ASSISTANT_ERROR_MESSAGE, streamShoppingAssistant } from "@/api/assistant";
-import type { TAssistantChatMessage, TAssistantMessage } from "@/types/assistant";
+import {
+  clearAssistantHistory,
+  loadAssistantHistory,
+  saveAssistantHistory,
+} from "@/lib/assistantHistory";
+import type { AssistantChatMessage, AssistantMessage } from "@/types/assistant";
 
 export const MAX_MESSAGE_LENGTH = 1000;
 const MAX_HISTORY_TURNS = 8;
 
-type TAssistantPatch = (message: TAssistantMessage) => TAssistantMessage;
+type AssistantPatch = (message: AssistantMessage) => AssistantMessage;
 
 function createMessageId(): string {
   const cryptoApi = globalThis.crypto;
@@ -27,13 +32,13 @@ function isAbortError(error: unknown): boolean {
 }
 
 function buildHistory(
-  messages: TAssistantMessage[],
-  userTurn: TAssistantChatMessage
-): TAssistantChatMessage[] {
+  messages: AssistantMessage[],
+  userTurn: AssistantChatMessage
+): AssistantChatMessage[] {
   const history = messages
     .filter((message) => !message.error && message.content.trim().length > 0)
     .slice(-MAX_HISTORY_TURNS)
-    .map<TAssistantChatMessage>((message) => ({
+    .map<AssistantChatMessage>((message) => ({
       role: message.role,
       content: message.content,
     }));
@@ -41,11 +46,11 @@ function buildHistory(
   return [...history, userTurn].slice(-MAX_HISTORY_TURNS);
 }
 
-type TUseAssistantStreamOptions = {
-  patchAssistant: (id: string, patch: TAssistantPatch) => void;
+type UseAssistantStreamOptions = {
+  patchAssistant: (id: string, patch: AssistantPatch) => void;
   failAssistant: (id: string, message: string) => void;
   finishStreaming: () => void;
-  getMessages: () => TAssistantMessage[];
+  getMessages: () => AssistantMessage[];
 };
 
 function useAssistantStream({
@@ -53,9 +58,9 @@ function useAssistantStream({
   failAssistant,
   finishStreaming,
   getMessages,
-}: TUseAssistantStreamOptions) {
+}: UseAssistantStreamOptions) {
   return useCallback(
-    async (assistantId: string, requestMessages: TAssistantChatMessage[], signal: AbortSignal) => {
+    async (assistantId: string, requestMessages: AssistantChatMessage[], signal: AbortSignal) => {
       try {
         await streamShoppingAssistant(requestMessages, {
           signal,
@@ -105,15 +110,16 @@ function useAssistantStream({
 }
 
 export function useAssistantChat() {
-  const [messages, setMessages] = useState<TAssistantMessage[]>([]);
+  const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
-  const messagesRef = useRef<TAssistantMessage[]>([]);
+  const messagesRef = useRef<AssistantMessage[]>([]);
   const abortRef = useRef<AbortController | null>(null);
   const activeAssistantIdRef = useRef<string | null>(null);
   const streamingRef = useRef(false);
 
-  const updateMessages = useCallback((next: TAssistantMessage[]) => {
+  const updateMessages = useCallback((next: AssistantMessage[]) => {
     messagesRef.current = next;
     setMessages(next);
   }, []);
@@ -125,7 +131,7 @@ export function useAssistantChat() {
   }, []);
 
   const patchAssistant = useCallback(
-    (id: string, patch: TAssistantPatch) => {
+    (id: string, patch: AssistantPatch) => {
       updateMessages(
         messagesRef.current.map((message) => (message.id === id ? patch(message) : message))
       );
@@ -160,12 +166,12 @@ export function useAssistantChat() {
       if (!content || streamingRef.current) return;
 
       const assistantId = createMessageId();
-      const userMessage: TAssistantMessage = {
+      const userMessage: AssistantMessage = {
         id: createMessageId(),
         role: "user",
         content,
       };
-      const assistantMessage: TAssistantMessage = {
+      const assistantMessage: AssistantMessage = {
         id: assistantId,
         role: "assistant",
         content: "",
@@ -214,7 +220,29 @@ export function useAssistantChat() {
     abortRef.current = null;
     updateMessages([]);
     finishStreaming();
+    void clearAssistantHistory();
   }, [finishStreaming, updateMessages]);
+
+  // Restore the previous conversation once per mount.
+  useEffect(() => {
+    let cancelled = false;
+
+    void loadAssistantHistory().then((stored) => {
+      if (cancelled) return;
+      if (messagesRef.current.length === 0 && stored.length > 0) updateMessages(stored);
+      setHydrated(true);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [updateMessages]);
+
+  // Persist settled messages only: streaming would write on every token.
+  useEffect(() => {
+    if (!hydrated || isStreaming) return;
+    void saveAssistantHistory(messages);
+  }, [hydrated, isStreaming, messages]);
 
   useEffect(() => {
     return () => {

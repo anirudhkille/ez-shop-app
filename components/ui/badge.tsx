@@ -6,7 +6,7 @@ import Text from "@/components/ui/text";
 
 export type BadgeTone = "brand" | "success" | "danger" | "warning" | "info" | "neutral";
 
-interface BadgeProps {
+type BadgeProps = {
   label: string;
   tone?: BadgeTone;
   /**
@@ -16,7 +16,7 @@ interface BadgeProps {
    */
   variant?: "solid" | "soft";
   style?: ViewStyle;
-}
+};
 
 const solid: Record<BadgeTone, string> = {
   brand: colors.brand,

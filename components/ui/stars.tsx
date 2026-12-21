@@ -4,13 +4,13 @@ import { StyleSheet, View } from "react-native";
 import { colors } from "@/constant/color";
 import Text from "@/components/ui/text";
 
-interface StarsProps {
+type StarsProps = {
   rating?: number;
   size?: number;
   /** Hides the numeric value and shows only the glyphs. */
   compact?: boolean;
   reviews?: number;
-}
+};
 
 /**
  * One rating treatment for the whole app. Home was drawing a separate set of

@@ -4,12 +4,12 @@ import { StyleSheet, TouchableOpacity, ViewStyle } from "react-native";
 import { colors } from "@/constant/color";
 import Text from "@/components/ui/text";
 
-interface ChipProps {
+type ChipProps = {
   label: string;
   active?: boolean;
   onPress: () => void;
   style?: ViewStyle;
-}
+};
 
 /**
  * Filter chip.

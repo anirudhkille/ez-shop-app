@@ -8,21 +8,21 @@ import Badge, { BadgeTone } from "@/components/ui/badge";
 import Stars from "@/components/ui/stars";
 import { PackageIcon } from "@/assets/icons/package-icon";
 import { formatPrice, discountPercent } from "@/lib/format";
-import { IProduct } from "@/types/api";
+import { Product } from "@/types/api";
 
-type Variant = "grid" | "rail";
+type ProductCardVariant = "grid" | "rail";
 
-interface ProductCardProps {
-  product: IProduct;
+type ProductCardProps = {
+  product: Product;
   onPress: () => void;
   /** `grid` fills its column; `rail` is a fixed-width carousel item. */
-  variant?: Variant;
+  variant?: ProductCardVariant;
   /** Fixed width for the rail variant. */
   width?: number;
   showCategory?: boolean;
   /** Optional control pinned to the top-right of the image (e.g. a save heart). */
   overlayAction?: React.ReactNode;
-}
+};
 
 const TAG_TONE: Record<string, BadgeTone> = {
   New: "brand",

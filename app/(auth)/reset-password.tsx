@@ -6,6 +6,7 @@ import Input from "@/components/ui/input";
 import Button from "@/components/ui/button";
 import AuthLayout from "@/layout/auth-layout";
 import { useResetPasswordMutation } from "@/hooks/useUser";
+import { errorMessage } from "@/lib/errors";
 
 export default function ResetPassword() {
   const router = useRouter();
@@ -37,16 +38,23 @@ export default function ResetPassword() {
           Toast.show({ type: "success", text1: "Password reset. Sign in to continue." });
           router.replace("/login");
         },
-        onError: (error: any) =>
-          Toast.show({ type: "error", text1: error?.message || "Could not reset the password" }),
-      },
+        onError: (error: unknown) =>
+          Toast.show({
+            type: "error",
+            text1: errorMessage(error, "Could not reset the password"),
+          }),
+      }
     );
   };
 
   return (
     <AuthLayout
       heading="Reset password"
-      description={email ? `Enter the code sent to ${email} and pick a new password.` : "Enter your code and pick a new password."}
+      description={
+        email
+          ? `Enter the code sent to ${email} and pick a new password.`
+          : "Enter your code and pick a new password."
+      }
       href="/login"
       prompt="Changed your mind?"
       action="Back to login"

@@ -8,16 +8,17 @@ import {
   getSimilarProducts,
   getProductById,
 } from "@/api/products";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const useFeaturedProductsQuery = () =>
   useQuery({
-    queryKey: ["products", "featured"],
+    queryKey: queryKeys.products.featured(),
     queryFn: getFeaturedProducts,
   });
 
 export const useBestSellersQuery = () =>
   useQuery({
-    queryKey: ["products", "best-sellers"],
+    queryKey: queryKeys.products.bestSellers(),
     queryFn: getBestSellers,
   });
 
@@ -26,7 +27,7 @@ export const useFilteredProductsQuery = (
   options?: { enabled?: boolean }
 ) =>
   useQuery({
-    queryKey: ["products", "filtered", params],
+    queryKey: queryKeys.products.filtered(params),
     queryFn: () => getFilteredProducts(params),
     enabled: (options?.enabled ?? true) && Object.keys(params).length > 0,
   });
@@ -40,7 +41,7 @@ export const useFilteredProductsQuery = (
  */
 export const useInfiniteFilteredProductsQuery = (params: Record<string, string>) =>
   useInfiniteQuery({
-    queryKey: ["products", "filtered", params],
+    queryKey: queryKeys.products.filtered(params),
     queryFn: ({ pageParam }) => getFilteredProducts({ ...params, page: String(pageParam) }),
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
@@ -52,28 +53,28 @@ export const useInfiniteFilteredProductsQuery = (params: Record<string, string>)
 
 export const useProductFacetsQuery = (params: Record<string, string>) =>
   useQuery({
-    queryKey: ["products", "facets", params],
+    queryKey: queryKeys.products.facets(params),
     queryFn: () => getProductFacets(params),
     staleTime: 60_000,
   });
 
 export const useSearchProductsQuery = (name: string) =>
   useQuery({
-    queryKey: ["products", "search", name],
+    queryKey: queryKeys.products.search(name),
     queryFn: () => getSearchProducts(name),
     enabled: name.length > 0,
   });
 
 export const useSimilarProductsQuery = (id: string) =>
   useQuery({
-    queryKey: ["products", "similar", id],
+    queryKey: queryKeys.products.similar(id),
     queryFn: () => getSimilarProducts(id),
     enabled: !!id,
   });
 
 export const useProductByIdQuery = (slug: string, id: string) =>
   useQuery({
-    queryKey: ["product", id],
+    queryKey: queryKeys.products.byId(id),
     queryFn: () => getProductById(slug, id),
     enabled: !!id && !!slug,
   });

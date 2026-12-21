@@ -22,7 +22,7 @@
 
 EZ Shop is an Expo + React Native storefront client for a separately hosted e-commerce
 API. It ships a complete shopping flow — authentication, catalogue discovery, product
-details, wishlist, cart, checkout and order history — in a dark, orange-accented UI
+details, wishlist, cart, checkout and order history — in a light, monochrome UI
 with custom typography and shared design tokens.
 
 The app runs from a single TypeScript codebase on iOS, Android and the web, uses
@@ -85,15 +85,16 @@ Expo Router's typed file-based routes, and keeps server state in TanStack Query.
 | Forms          | React Hook Form + Zod                                                |
 | Networking     | `fetch` wrapper with bearer auth and refresh-token rotation          |
 | Secure storage | `expo-secure-store` (falls back to `localStorage` on web)            |
-| Media          | `expo-image`, `expo-linear-gradient`, `react-native-svg`             |
-| Payments       | Stripe PaymentSheet via `@stripe/stripe-react-native`                 |
+| Media          | `expo-image`, `react-native-svg`                                     |
+| Payments       | Stripe PaymentSheet via `@stripe/stripe-react-native`                |
 | Auth provider  | Native Google Sign-In and email OTP                                  |
 | Feedback       | `react-native-toast-message`, custom skeleton/empty-state components |
 | Tooling        | Oxlint, Prettier, GitHub Actions                                     |
 
 ## Requirements
 
-- **Node.js 22** or newer (CI uses Node 22) and npm.
+- **Bun 1.2+** for installs and scripts (CI uses the latest Bun). Node.js 22+ if
+  you run Expo tooling directly with `npx`.
 - An **EZ Shop API** instance. This repository contains the Expo client only.
 - **Expo Go** for JS-level development, or a **development build** (Android
   Studio/Xcode or EAS) when native configuration matters.
@@ -112,10 +113,10 @@ native Stripe or Google SDKs at runtime.
 ### 1. Install dependencies
 
 ```bash
-npm install
+bun install
 ```
 
-Use `npm ci` if you want an exact install from `package-lock.json`.
+Use `bun install --frozen-lockfile` if you want an exact install from `bun.lock`.
 
 ### 2. Configure the API URL
 
@@ -145,16 +146,16 @@ Notes:
 ### 3. Start the app
 
 ```bash
-npm start
+bun start
 ```
 
 Then press `a` for Android, `i` for iOS, or `w` for web. You can also launch a target
 directly:
 
 ```bash
-npm run android
-npm run ios
-npm run web
+bun run android
+bun run ios
+bun run web
 ```
 
 ### Environment variables
@@ -169,17 +170,21 @@ EAS injects this variable per build profile (see `eas.json`).
 
 | Command                | What it does                              |
 | ---------------------- | ----------------------------------------- |
-| `npm start`            | Start the Expo dev server.                |
-| `npm run android`      | Start Expo and open the Android target.   |
-| `npm run ios`          | Start Expo and open the iOS target.       |
-| `npm run web`          | Start the web build in the browser.       |
-| `npm run lint`         | Run Oxlint.                               |
-| `npm run lint:fix`     | Run Oxlint and apply safe fixes.          |
-| `npm run typecheck`    | Run `tsc --noEmit` across the project.    |
-| `npm run format`       | Format the repository with Prettier.      |
-| `npm run format:check` | Check formatting without writing changes. |
+| `bun start`            | Start the Expo dev server.                |
+| `bun run android`      | Start Expo and open the Android target.   |
+| `bun run ios`          | Start Expo and open the iOS target.       |
+| `bun run web`          | Start the web build in the browser.       |
+| `bun run lint`         | Run Oxlint.                               |
+| `bun run lint:fix`     | Run Oxlint and apply safe fixes.          |
+| `bun run typecheck`    | Run `tsc --noEmit` across the project.    |
+| `bun run test`         | Run the Jest suite.                       |
+| `bun run test:watch`   | Run Jest in watch mode.                   |
+| `bun run format`       | Format the repository with Prettier.      |
+| `bun run format:check` | Check formatting without writing changes. |
 
-There is currently no automated test script or test suite configured.
+The test suite uses `jest-expo` and covers the API client, the assistant SSE
+parser and the formatting helpers. Tests live next to the code as
+`*.test.ts` files.
 
 ## Project structure
 
@@ -282,13 +287,15 @@ displayed in INR.
 ## Code quality and CI
 
 ```bash
-npm run lint
-npm run typecheck
-npm run format:check
+bun run lint
+bun run typecheck
+bun run test
+bun run format:check
 ```
 
-GitHub Actions runs lint and TypeScript checks on pushes to `main` and `develop`, and
-on pull requests targeting `main` (`.github/workflows/ci.yml`).
+GitHub Actions runs lint, TypeScript checks and the Jest suite on pushes to
+`main` and `develop`, and on pull requests targeting `main`
+(`.github/workflows/ci.yml`).
 
 ### Secret scanning
 
@@ -349,7 +356,7 @@ in the background and apply them on a later cold start.
   as an `Animated.Value`.
 - If you add an unauthenticated screen, add its route to `PUBLIC_ROUTES` in
   `app/_layout.tsx`; otherwise the auth guard will redirect it to `/login`.
-- Run `npm run lint`, `npm run typecheck` and `npm run format:check` before opening a
+- Run `bun run lint`, `bun run typecheck`, `bun run test` and `bun run format:check` before opening a
   pull request.
 
 ## Troubleshooting

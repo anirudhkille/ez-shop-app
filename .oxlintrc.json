@@ -13,15 +13,7 @@
   "globals": {
     "__DEV__": "readonly"
   },
-  "ignorePatterns": [
-    "node_modules",
-    "dist",
-    ".expo",
-    "android",
-    "ios",
-    "server",
-    "coverage"
-  ],
+  "ignorePatterns": ["node_modules", "dist", ".expo", "android", "ios", "server", "coverage"],
   "rules": {
     "no-console": "warn",
     "no-unused-vars": "error",

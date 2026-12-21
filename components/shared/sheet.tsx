@@ -4,14 +4,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { colors, radius } from "@/constant/color";
 
-interface SheetProps {
+type SheetProps = {
   visible: boolean;
   onClose: () => void;
   /** Fraction of the screen height the sheet occupies. */
   heightRatio?: number;
   children: React.ReactNode;
   contentStyle?: ViewStyle;
-}
+};
 
 /**
  * Bottom sheet built on RN's Modal and Animated, which covers what this app

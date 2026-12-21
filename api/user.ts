@@ -1,8 +1,8 @@
 import { apiClient } from "./client";
-import { IApiResponse, IUser, ILogin, ISignUp } from "@/types/api";
+import { ApiResponse, User, LoginPayload, SignUpPayload } from "@/types/api";
 
-export const postSignup = (formData: ISignUp) =>
-  apiClient<IApiResponse>("/user/signup", {
+export const postSignup = (formData: SignUpPayload) =>
+  apiClient<ApiResponse>("/user/signup", {
     method: "POST",
     body: JSON.stringify({
       name: formData.name,
@@ -12,7 +12,7 @@ export const postSignup = (formData: ISignUp) =>
   });
 
 export const verifySignupOTP = (email: string, otp: string) =>
-  apiClient<IApiResponse<IUser & { token: string; refreshToken?: string }>>(
+  apiClient<ApiResponse<User & { token: string; refreshToken?: string }>>(
     "/user/verify-signup-otp",
     {
       method: "POST",
@@ -20,18 +20,18 @@ export const verifySignupOTP = (email: string, otp: string) =>
     }
   );
 
-export const postLogin = (formData: ILogin) =>
-  apiClient<IApiResponse<IUser & { token: string; refreshToken?: string }>>("/user/login", {
+export const postLogin = (formData: LoginPayload) =>
+  apiClient<ApiResponse<User & { token: string; refreshToken?: string }>>("/user/login", {
     method: "POST",
     body: JSON.stringify({ ...formData, client: "app" }),
   });
 
 export const postGoogleMobile = (idToken: string) =>
   apiClient<
-    IApiResponse<{
+    ApiResponse<{
       accessToken: string;
       refreshToken: string;
-      user: IUser;
+      user: User;
     }>
   >("/user/google/mobile", {
     method: "POST",
@@ -39,38 +39,38 @@ export const postGoogleMobile = (idToken: string) =>
   });
 
 export const forgotPassword = (email: string) =>
-  apiClient<IApiResponse>("/user/forgot-password", {
+  apiClient<ApiResponse>("/user/forgot-password", {
     method: "POST",
     body: JSON.stringify({ email }),
   });
 
 export const resetPassword = (email: string, otp: string, newPassword: string) =>
-  apiClient<IApiResponse>("/user/reset-password", {
+  apiClient<ApiResponse>("/user/reset-password", {
     method: "PUT",
     body: JSON.stringify({ email, otp, newPassword }),
   });
 
 export const getProfile = (token: string) =>
-  apiClient<IApiResponse & { data: IUser }>("/user/profile", {
+  apiClient<ApiResponse & { data: User }>("/user/profile", {
     token,
   });
 
 export const updateProfile = (token: string, data: { name?: string; phone?: string }) =>
-  apiClient<IApiResponse & { data: IUser }>("/user", {
+  apiClient<ApiResponse & { data: User }>("/user", {
     method: "PATCH",
     token,
     body: JSON.stringify(data),
   });
 
 export const updatePassword = (token: string, currentPassword: string, newPassword: string) =>
-  apiClient<IApiResponse>("/user/password", {
+  apiClient<ApiResponse>("/user/password", {
     method: "PUT",
     token,
     body: JSON.stringify({ currentPassword, newPassword }),
   });
 
 export const logoutUser = (token: string, refreshToken: string) =>
-  apiClient<IApiResponse>("/user/logout", {
+  apiClient<ApiResponse>("/user/logout", {
     method: "POST",
     token,
     body: JSON.stringify({ client: "app", refreshToken }),

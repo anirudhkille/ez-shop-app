@@ -32,7 +32,8 @@ export function formatPrice(value?: number | null): string {
   const sign = amount < 0 ? "-" : "";
   const whole = Math.floor(rounded);
   const cents = Math.round((rounded - whole) * 100);
-  const body = cents > 0 ? `${group(String(whole))}.${String(cents).padStart(2, "0")}` : group(String(whole));
+  const body =
+    cents > 0 ? `${group(String(whole))}.${String(cents).padStart(2, "0")}` : group(String(whole));
 
   return `${sign}\u20B9${body}`;
 }
@@ -53,14 +54,14 @@ export function formatDate(value?: string | number | Date | null): string {
   return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
 }
 
-interface AddressLike {
+type AddressLike = {
   addressLine1?: string | null;
   addressLine2?: string | null;
   city?: string | null;
   state?: string | null;
   zipCode?: string | null;
   country?: string | null;
-}
+};
 
 /**
  * Addresses were assembled inline with fields that do not exist on the model

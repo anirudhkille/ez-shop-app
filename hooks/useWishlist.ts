@@ -1,13 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getWishlist, getWishlistDetails, toggleWishlist } from "@/api/wishlist";
 import { useAuthStore } from "@/store/auth";
+import { queryKeys } from "@/lib/queryKeys";
 
 const useToken = () => useAuthStore((s) => s.token);
 
 export const useWishlistQuery = () => {
   const token = useToken();
   return useQuery({
-    queryKey: ["wishlist"],
+    queryKey: queryKeys.wishlist(),
     queryFn: () => getWishlist(token),
     enabled: !!token,
   });
@@ -16,7 +17,7 @@ export const useWishlistQuery = () => {
 export const useWishlistDetailsQuery = () => {
   const token = useToken();
   return useQuery({
-    queryKey: ["wishlist", "details"],
+    queryKey: queryKeys.wishlistDetails(),
     queryFn: () => getWishlistDetails(token),
     enabled: !!token,
   });
@@ -28,7 +29,7 @@ export const useToggleWishlistMutation = () => {
   return useMutation({
     mutationFn: (productId: string) => toggleWishlist(token, productId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["wishlist"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.wishlist() });
     },
   });
 };

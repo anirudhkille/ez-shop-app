@@ -1,7 +1,7 @@
-import { Stack, useRouter, useSegments } from "expo-router";
+import { Stack, useRouter, useSegments, type ErrorBoundaryProps } from "expo-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Toast from "react-native-toast-message";
-import { StatusBar } from "react-native";
+import { StatusBar, StyleSheet, View } from "react-native";
 import { useEffect, useState } from "react";
 import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
@@ -14,17 +14,12 @@ import { useSessionBootstrap } from "@/hooks/useSessionBootstrap";
 import { ApiAuthError } from "@/api/client";
 import { toastConfig } from "@/lib/toastConfig";
 import { colors, fonts } from "@/constant/color";
+import Text from "@/components/ui/text";
+import Button from "@/components/ui/button";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-/** Reachable without a token. Everything else requires sign-in. */
-const PUBLIC_ROUTES = new Set([
-  "login",
-  "signup",
-  "forgot-password",
-  "reset-password",
-  "verify-otp",
-]);
+/** Reachable without a token: every screen in the `(auth)` group. */
 
 /**
  * The toast is absolutely positioned from the top of the window, so a fixed
@@ -82,9 +77,12 @@ export default function RootLayout() {
   useEffect(() => {
     if (!hydrated || !bootstrapped) return;
 
-    // The index route yields no segment, so `segments[0]` is undefined there.
-    // `has(undefined)` is false, which correctly treats "/" as protected.
-    const isPublic = PUBLIC_ROUTES.has(segments[0] as string);
+    // The index route yields no segment, so the root segment is undefined
+    // there. `(auth)` is the only public group, so the check stays correct as
+    // screens are added to or removed from it. Widened to string because the
+    // generated route union does not include layout-less groups.
+    const rootSegment: string | undefined = segments[0];
+    const isPublic = rootSegment === "(auth)";
 
     if (!token && !isPublic) {
       router.replace("/login");
@@ -130,3 +128,32 @@ export default function RootLayout() {
     </SafeAreaProvider>
   );
 }
+
+/** Last-resort screen for render errors anywhere below the root layout. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  return (
+    <View style={styles.errorScreen}>
+      <Text size={22} weight="700" variant="display" style={styles.errorTitle}>
+        Something went wrong
+      </Text>
+      <Text size={14} color="muted" style={styles.errorBody}>
+        {error.message || "An unexpected error occurred."}
+      </Text>
+      <Button text="Try again" onPress={retry} style={styles.errorButton} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  errorScreen: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 12,
+    padding: 24,
+    backgroundColor: colors.background,
+  },
+  errorTitle: { textAlign: "center" },
+  errorBody: { textAlign: "center" },
+  errorButton: { alignSelf: "stretch", maxWidth: 240, marginTop: 8 },
+});

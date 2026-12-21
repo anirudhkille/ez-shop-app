@@ -1,31 +1,27 @@
 import { apiClient } from "./client";
-import { IApiResponse, IProduct, IProductFacets, IPagination } from "@/types/api";
+import { ApiResponse, Product, ProductFacets, Pagination } from "@/types/api";
 
 export const getProductById = (slug: string, id: string) =>
-  apiClient<IApiResponse<IProduct>>(`/product/${slug}/${id}`);
+  apiClient<ApiResponse<Product>>(`/product/${slug}/${id}`);
 
 export const getFilteredProducts = (params: Record<string, string>) => {
   const query = new URLSearchParams(params).toString();
-  return apiClient<IApiResponse<IProduct[]> & { pagination: IPagination }>(
-    `/product/filter?${query}`
-  );
+  return apiClient<ApiResponse<Product[]> & { pagination: Pagination }>(`/product/filter?${query}`);
 };
 
 export const getProductFacets = (params: Record<string, string>) => {
   const query = new URLSearchParams(params).toString();
-  return apiClient<IApiResponse<IProductFacets>>(
-    `/product/facets${query ? `?${query}` : ""}`
-  );
+  return apiClient<ApiResponse<ProductFacets>>(`/product/facets${query ? `?${query}` : ""}`);
 };
 
 export const getSearchProducts = (name: string, limit = 10) =>
-  apiClient<IApiResponse<IProduct[]>>(
+  apiClient<ApiResponse<Product[]>>(
     `/product/search?name=${encodeURIComponent(name)}&limit=${limit}`
   );
 
-export const getFeaturedProducts = () => apiClient<IApiResponse<IProduct[]>>("/product/featured");
+export const getFeaturedProducts = () => apiClient<ApiResponse<Product[]>>("/product/featured");
 
-export const getBestSellers = () => apiClient<IApiResponse<IProduct[]>>("/product/best-sellers");
+export const getBestSellers = () => apiClient<ApiResponse<Product[]>>("/product/best-sellers");
 
 export const getSimilarProducts = (id: string) =>
-  apiClient<IApiResponse<IProduct[]>>(`/product/similar/${id}`);
+  apiClient<ApiResponse<Product[]>>(`/product/similar/${id}`);

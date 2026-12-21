@@ -3,7 +3,7 @@ import React, { ReactNode } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from "@/constant/color";
 
-interface ContainerProps {
+type ContainerProps = {
   children: ReactNode;
   extraStyle?: ViewStyle;
   /**
@@ -19,7 +19,7 @@ interface ContainerProps {
    * owns that inset — adding it there stacked a second gap under the title.
    */
   topInset?: boolean;
-}
+};
 
 export default function Container({
   children,

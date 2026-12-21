@@ -1,7 +1,4 @@
-import {
-  AddressCollectionMode,
-  CollectionMode,
-} from "@stripe/stripe-react-native";
+import { AddressCollectionMode, CollectionMode } from "@stripe/stripe-react-native";
 
 export { StripeProvider, useStripe } from "@stripe/stripe-react-native";
 

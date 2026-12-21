@@ -3,12 +3,12 @@ import { Animated, StyleSheet, View, ViewStyle } from "react-native";
 
 import { colors, radius } from "@/constant/color";
 
-interface SkeletonProps {
+type SkeletonProps = {
   width?: number | `${number}%`;
   height?: number;
   style?: ViewStyle;
   rounded?: number;
-}
+};
 
 /** A single pulsing block. Used to build list placeholders. */
 export function Skeleton({ width = "100%", height = 14, rounded = 6, style }: SkeletonProps) {
@@ -21,7 +21,7 @@ export function Skeleton({ width = "100%", height = 14, rounded = 6, style }: Sk
       Animated.sequence([
         Animated.timing(pulse, { toValue: 1, duration: 700, useNativeDriver: true }),
         Animated.timing(pulse, { toValue: 0, duration: 700, useNativeDriver: true }),
-      ]),
+      ])
     );
     loop.start();
     return () => loop.stop();

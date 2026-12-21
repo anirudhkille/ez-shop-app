@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   FlatList,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   TouchableOpacity,
@@ -34,12 +35,12 @@ import {
 } from "@/hooks/useProducts";
 import { useCategoriesQuery } from "@/hooks/useCategories";
 import { formatPrice, titleCase } from "@/lib/format";
-import { ICategory, IProduct, IProductFacets } from "@/types/api";
+import { Category, Product, ProductFacets } from "@/types/api";
 
 type SortOption = "price-low" | "price-high" | "newest" | "rating";
 type GenderFilter = "men" | "women" | "unisex" | "all";
 
-interface ShopFilters {
+type ShopFilters = {
   categories: string[];
   sizes: string[];
   colors: string[];
@@ -48,7 +49,7 @@ interface ShopFilters {
   priceMax: number | null;
   gender: GenderFilter;
   sort: SortOption;
-}
+};
 
 const SORT_OPTIONS: { label: string; value: SortOption }[] = [
   { label: "Newest first", value: "newest" },
@@ -94,7 +95,7 @@ function buildFacetParams(categories: string[]): Record<string, string> {
 function buildFilterParams(
   filters: ShopFilters,
   priceNarrowed: boolean,
-  priceMax: number,
+  priceMax: number
 ): Record<string, string> {
   const params: Record<string, string> = { sort: filters.sort, limit: String(PAGE_SIZE) };
   if (filters.categories.length) params.category = filters.categories.join(",");
@@ -191,8 +192,8 @@ function FilterSheet({
 }: {
   visible: boolean;
   filters: ShopFilters;
-  categories: ICategory[];
-  facets?: IProductFacets;
+  categories: Category[];
+  facets?: ProductFacets;
   ceiling: number;
   onClose: () => void;
   onChange: (filters: ShopFilters) => void;
@@ -206,7 +207,11 @@ function FilterSheet({
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={styles.sheetBackdrop} onPress={onClose} accessibilityLabel="Close filters" />
+      <Pressable
+        style={styles.sheetBackdrop}
+        onPress={onClose}
+        accessibilityLabel="Close filters"
+      />
 
       <View style={styles.sheet}>
         <View style={styles.grabber} />
@@ -373,6 +378,7 @@ export default function Shop() {
   const [debounced, setDebounced] = useState("");
   const [filters, setFilters] = useState<ShopFilters>(DEFAULT_FILTERS);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -424,7 +430,7 @@ export default function Shop() {
     () => () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     },
-    [],
+    []
   );
 
   const searching = debounced.length > 0;
@@ -452,6 +458,15 @@ export default function Shop() {
     if (!searching && hasNextPage && !isFetchingNextPage) fetchNextPage();
   };
 
+  const onRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await (searching ? refetchSearch() : refetchFiltered());
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
   const resetAll = () => {
     setFilters(DEFAULT_FILTERS);
     setQuery("");
@@ -465,7 +480,7 @@ export default function Shop() {
         ? titleCase(categories.find((item) => item._id === filters.categories[0])?.name ?? "")
         : `${filters.categories.length} categories`;
 
-  const openProduct = (product: IProduct) => router.push(`/product/${product.slug}/${product._id}`);
+  const openProduct = (product: Product) => router.push(`/product/${product.slug}/${product._id}`);
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top + 8 }]}>
@@ -512,7 +527,9 @@ export default function Shop() {
             />
           </View>
 
-          {hasFilters ? <Badge label={`${filterCount} active`} tone="brand" variant="soft" /> : null}
+          {hasFilters ? (
+            <Badge label={`${filterCount} active`} tone="brand" variant="soft" />
+          ) : null}
         </View>
 
         {!searching && categories.length > 0 ? (
@@ -592,6 +609,13 @@ export default function Shop() {
             contentContainerStyle={styles.gridContent}
             keyboardShouldPersistTaps="handled"
             {...GRID_WINDOW}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={onRefresh}
+                tintColor={colors.brand}
+              />
+            }
             renderItem={({ item }) => (
               <ProductCard product={item} onPress={() => openProduct(item)} />
             )}
@@ -626,7 +650,16 @@ export default function Shop() {
           columnWrapperStyle={styles.gridRow}
           contentContainerStyle={styles.gridContent}
           {...GRID_WINDOW}
-          renderItem={({ item }) => <ProductCard product={item} onPress={() => openProduct(item)} />}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor={colors.brand}
+            />
+          }
+          renderItem={({ item }) => (
+            <ProductCard product={item} onPress={() => openProduct(item)} />
+          )}
           onEndReached={loadMore}
           onEndReachedThreshold={0.4}
           ListFooterComponent={

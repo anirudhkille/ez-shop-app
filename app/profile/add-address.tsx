@@ -19,18 +19,16 @@ import {
   useCreateAddressMutation,
   useUpdateAddressMutation,
 } from "@/hooks/useAddress";
-import {
-  newMapboxSession,
-  retrieveAddress,
-  suggestAddresses,
-} from "@/api/mapbox";
-import { IAddress, IMapboxSuggestion } from "@/types/api";
+import { newMapboxSession, retrieveAddress, suggestAddresses } from "@/api/mapbox";
+import { Address, MapboxSuggestion } from "@/types/api";
 
 const LABELS = ["Home", "Work", "Other"] as const;
 
 type Label = (typeof LABELS)[number];
 
-type FieldErrors = Partial<Record<"name" | "phone" | "addressLine1" | "city" | "state" | "zipCode", string>>;
+type FieldErrors = Partial<
+  Record<"name" | "phone" | "addressLine1" | "city" | "state" | "zipCode", string>
+>;
 
 const NAME_PATTERN = /^[\p{L}\p{M}'.\- ]+$/u;
 const PHONE_PATTERN = /^\+?[\d\s\-().]+$/;
@@ -41,7 +39,7 @@ const PIN_PATTERN = /^\d{6}$/;
  * known. Seeding the fields from an effect meant an empty form flashed first
  * and any early typing was overwritten when the record arrived.
  */
-function AddressForm({ address }: { address?: IAddress }) {
+function AddressForm({ address }: { address?: Address }) {
   const router = useRouter();
   const createAddress = useCreateAddressMutation();
   const updateAddress = useUpdateAddressMutation();
@@ -61,7 +59,7 @@ function AddressForm({ address }: { address?: IAddress }) {
   const [isDefault, setIsDefault] = useState(Boolean(address?.isDefault));
   const [errors, setErrors] = useState<FieldErrors>({});
 
-  const [suggestions, setSuggestions] = useState<IMapboxSuggestion[]>([]);
+  const [suggestions, setSuggestions] = useState<MapboxSuggestion[]>([]);
   const [searching, setSearching] = useState(false);
   const [searchEnabled, setSearchEnabled] = useState(false);
   const sessionRef = useRef(newMapboxSession());
@@ -96,7 +94,7 @@ function AddressForm({ address }: { address?: IAddress }) {
     };
   }, [query, searchActive]);
 
-  const pickSuggestion = async (suggestion: IMapboxSuggestion) => {
+  const pickSuggestion = async (suggestion: MapboxSuggestion) => {
     setSearchEnabled(false);
     setSuggestions([]);
     setSearching(false);
@@ -143,7 +141,7 @@ function AddressForm({ address }: { address?: IAddress }) {
       return;
     }
 
-    const payload: Partial<IAddress> = {
+    const payload: Partial<Address> = {
       label,
       name: name.trim(),
       phone: phone.trim(),
@@ -339,7 +337,12 @@ function AddressForm({ address }: { address?: IAddress }) {
               />
             </View>
             <View style={styles.pairItem}>
-              <Input label="Country" placeholder="India" value={country} onChangeText={setCountry} />
+              <Input
+                label="Country"
+                placeholder="India"
+                value={country}
+                onChangeText={setCountry}
+              />
             </View>
           </View>
 
@@ -380,7 +383,7 @@ export default function AddAddress() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const { data: addressesRes, isLoading } = useAddressesQuery();
-  const existing = id ? addressesRes?.data?.find((item: IAddress) => item._id === id) : undefined;
+  const existing = id ? addressesRes?.data?.find((item: Address) => item._id === id) : undefined;
 
   if (id && !existing) {
     return (

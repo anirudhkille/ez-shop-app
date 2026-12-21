@@ -10,11 +10,14 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:watch": "jest --watch",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-google-signin/google-signin": "^16.1.5",
     "@stripe/stripe-react-native": "^0.85.1",
     "@tanstack/react-query": "^5.64.1",
@@ -42,10 +45,13 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
+    "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
+    "jest": "^30.5.2",
+    "jest-expo": "~58.0.17",
     "oxlint": "^1.94.0",
     "prettier": "^3.8.1",
-    "typescript": "~6.0.3"
+    "typescript": "^7"
   },
   "overrides": {
     "glob": "14.0.4",
@@ -63,5 +69,8 @@
       ]
     }
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
 }

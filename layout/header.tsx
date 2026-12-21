@@ -5,7 +5,7 @@ import { Stack, useRouter } from "expo-router";
 import { colors, fonts } from "@/constant/color";
 import { ChevronLeftIcon } from "@/assets/icons/chevron-left-icon";
 
-interface HeaderProps {
+type HeaderProps = {
   /**
    * Optional. Pass one only when the page does not already state its own
    * heading. The bar itself is always provided by the native stack so that the
@@ -18,7 +18,7 @@ interface HeaderProps {
    * background between the status bar and the image.
    */
   transparent?: boolean;
-}
+};
 
 /**
  * Every screen renders this so the native header owns the top inset.
@@ -60,7 +60,10 @@ export default function Header({ title, transparent = false }: HeaderProps) {
                 : { paddingLeft: 8 }
             }
           >
-            <ChevronLeftIcon color={transparent ? "#FFFFFF" : colors.foreground} size={transparent ? 24 : 28} />
+            <ChevronLeftIcon
+              color={transparent ? "#FFFFFF" : colors.foreground}
+              size={transparent ? 24 : 28}
+            />
           </TouchableOpacity>
         ),
         headerStyle: { backgroundColor: transparent ? "transparent" : colors.background },

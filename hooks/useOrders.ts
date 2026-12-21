@@ -1,13 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { placeCODOrder, getMyOrders, getOrderById } from "@/api/orders";
 import { useAuthStore } from "@/store/auth";
+import { queryKeys } from "@/lib/queryKeys";
 
 const useToken = () => useAuthStore((s) => s.token);
 
 export const useMyOrdersQuery = (page = 1) => {
   const token = useToken();
   return useQuery({
-    queryKey: ["orders", page],
+    queryKey: queryKeys.orders(page),
     queryFn: () => getMyOrders(token, page),
     enabled: !!token,
   });
@@ -16,7 +17,7 @@ export const useMyOrdersQuery = (page = 1) => {
 export const useOrderByIdQuery = (id: string) => {
   const token = useToken();
   return useQuery({
-    queryKey: ["order", id],
+    queryKey: queryKeys.order(id),
     queryFn: () => getOrderById(token, id),
     enabled: !!token && !!id,
     // Card orders are only settled by the Stripe webhook, so a pending one is
@@ -38,7 +39,7 @@ export const usePlaceCODOrderMutation = () => {
     mutationFn: (data: { addressId: string; deliveryMethod: string }) => placeCODOrder(token, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["orders"] });
-      queryClient.invalidateQueries({ queryKey: ["cart"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.cart() });
     },
   });
 };

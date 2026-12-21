@@ -10,6 +10,7 @@ import { UserIcon } from "@/assets/icons/user-icon";
 import { MailIcon } from "@/assets/icons/mail-icon";
 import { LockIcon } from "@/assets/icons/lock-icon";
 import { colors } from "@/constant/color";
+import { errorMessage } from "@/lib/errors";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -42,8 +43,11 @@ export default function Signup() {
           Toast.show({ type: "success", text1: "Check your inbox for the code" });
           router.push(`/verify-otp?email=${encodeURIComponent(email.trim())}`);
         },
-        onError: (error: any) =>
-          Toast.show({ type: "error", text1: error?.message || "Could not create the account" }),
+        onError: (error: unknown) =>
+          Toast.show({
+            type: "error",
+            text1: errorMessage(error, "Could not create the account"),
+          }),
       }
     );
   };

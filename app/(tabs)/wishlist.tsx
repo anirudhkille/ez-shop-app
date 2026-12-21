@@ -23,8 +23,10 @@ export default function Wishlist() {
   const handleToggleWishlist = (productId: string) => {
     toggleWishlist(productId, {
       onSuccess: (res) => {
-        if (res.action === "removed") Toast.show({ type: "success", text1: "Removed from wishlist" });
-        else if (res.action === "added") Toast.show({ type: "success", text1: "Saved to wishlist" });
+        if (res.action === "removed")
+          Toast.show({ type: "success", text1: "Removed from wishlist" });
+        else if (res.action === "added")
+          Toast.show({ type: "success", text1: "Saved to wishlist" });
       },
       onError: () => Toast.show({ type: "error", text1: "Could not update your wishlist" }),
     });

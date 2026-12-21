@@ -12,16 +12,17 @@ import EmptyState from "@/components/ui/empty-state";
 import { ListSkeleton } from "@/components/ui/skeleton";
 import { MapPinIcon } from "@/assets/icons/map-pin-icon";
 import { colors, radius } from "@/constant/color";
+import { errorMessage } from "@/lib/errors";
 import { formatAddressLines } from "@/lib/format";
 import { useAddressesQuery, useDeleteAddressMutation } from "@/hooks/useAddress";
-import { IAddress } from "@/types/api";
+import { Address } from "@/types/api";
 
 export default function Addresses() {
   const router = useRouter();
   const { data, isLoading, isError, refetch } = useAddressesQuery();
   const { mutate: deleteAddress } = useDeleteAddressMutation();
 
-  const addresses: IAddress[] = data?.data || [];
+  const addresses: Address[] = data?.data || [];
 
   const handleDelete = (id: string) => {
     Alert.alert("Delete address", "This address will be removed from your account.", [
@@ -32,14 +33,17 @@ export default function Addresses() {
         onPress: () =>
           deleteAddress(id, {
             onSuccess: () => Toast.show({ type: "success", text1: "Address deleted" }),
-            onError: (err: any) =>
-              Toast.show({ type: "error", text1: err?.message || "Could not delete address" }),
+            onError: (err: unknown) =>
+              Toast.show({
+                type: "error",
+                text1: errorMessage(err, "Could not delete address"),
+              }),
           }),
       },
     ]);
   };
 
-  const renderAddress = ({ item }: { item: IAddress }) => {
+  const renderAddress = ({ item }: { item: Address }) => {
     const lines = formatAddressLines(item);
 
     return (

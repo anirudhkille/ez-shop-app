@@ -5,13 +5,13 @@ import { colors } from "@/constant/color";
 import Text from "@/components/ui/text";
 import { ChevronRightIcon } from "@/assets/icons/chevron-right-icon";
 
-interface SectionHeadingProps {
+type SectionHeadingProps = {
   title: string;
   /** Optional trailing affordance, e.g. "See all". */
   action?: string;
   onPressAction?: () => void;
   style?: ViewStyle;
-}
+};
 
 /**
  * Section headings were split between condensed uppercase ("FEATURED") and

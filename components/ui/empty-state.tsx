@@ -5,14 +5,14 @@ import { colors } from "@/constant/color";
 import Text from "@/components/ui/text";
 import Button from "@/components/ui/button";
 
-interface EmptyStateProps {
+type EmptyStateProps = {
   title: string;
   body?: string;
   icon?: ReactNode;
   actionLabel?: string;
   onAction?: () => void;
   style?: ViewStyle;
-}
+};
 
 /**
  * One empty/error treatment. Previously each screen dropped a bare sentence
@@ -42,7 +42,13 @@ export default function EmptyState({
       ) : null}
 
       {actionLabel && onAction ? (
-        <Button text={actionLabel} variant="outline" size="sm" onPress={onAction} style={styles.action} />
+        <Button
+          text={actionLabel}
+          variant="outline"
+          size="sm"
+          onPress={onAction}
+          style={styles.action}
+        />
       ) : null}
     </View>
   );

@@ -10,14 +10,15 @@ import Button from "@/components/ui/button";
 import { ListSkeleton } from "@/components/ui/skeleton";
 import { colors, radius } from "@/constant/color";
 import { useProfileQuery, useUpdateProfileMutation } from "@/hooks/useUser";
-import { IUser } from "@/types/api";
+import { errorMessage } from "@/lib/errors";
+import { User } from "@/types/api";
 
 /**
  * The form owns the draft values, so it is only mounted once the profile has
  * loaded. Seeding fields from an effect instead would briefly render empty
  * inputs and then overwrite whatever the user had started typing.
  */
-function ProfileForm({ user }: { user: IUser }) {
+function ProfileForm({ user }: { user: User }) {
   const updateProfile = useUpdateProfileMutation();
 
   const [name, setName] = useState(user.name ?? "");
@@ -33,9 +34,12 @@ function ProfileForm({ user }: { user: IUser }) {
       { name: name.trim(), phone: phone.trim() },
       {
         onSuccess: () => Toast.show({ type: "success", text1: "Profile updated" }),
-        onError: (err: any) =>
-          Toast.show({ type: "error", text1: err?.message || "Could not update your profile" }),
-      },
+        onError: (err: unknown) =>
+          Toast.show({
+            type: "error",
+            text1: errorMessage(err, "Could not update your profile"),
+          }),
+      }
     );
   };
 

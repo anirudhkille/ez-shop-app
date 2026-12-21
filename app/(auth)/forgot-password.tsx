@@ -6,6 +6,7 @@ import Input from "@/components/ui/input";
 import Button from "@/components/ui/button";
 import AuthLayout from "@/layout/auth-layout";
 import { useForgotPasswordMutation } from "@/hooks/useUser";
+import { errorMessage } from "@/lib/errors";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -25,8 +26,8 @@ export default function ForgotPassword() {
         Toast.show({ type: "success", text1: "Your reset code is on the way" });
         router.push(`/reset-password?email=${encodeURIComponent(email.trim())}`);
       },
-      onError: (error: any) =>
-        Toast.show({ type: "error", text1: error?.message || "Could not send the code" }),
+      onError: (error: unknown) =>
+        Toast.show({ type: "error", text1: errorMessage(error, "Could not send the code") }),
     });
   };
 

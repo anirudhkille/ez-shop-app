@@ -4,13 +4,17 @@ import { GoogleIcon } from "@/assets/icons/google-icon";
 import { colors, radius } from "@/constant/color";
 import Text from "@/components/ui/text";
 
-interface Props {
+type GoogleButtonProps = {
   onPress: () => void;
   loading?: boolean;
   label?: string;
-}
+};
 
-export default function GoogleButton({ onPress, loading, label = "Continue with Google" }: Props) {
+export default function GoogleButton({
+  onPress,
+  loading,
+  label = "Continue with Google",
+}: GoogleButtonProps) {
   return (
     <TouchableOpacity
       onPress={onPress}

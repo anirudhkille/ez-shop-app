@@ -13,7 +13,7 @@ import { PackageIcon } from "@/assets/icons/package-icon";
 import { colors, radius } from "@/constant/color";
 import { formatAddressLines, formatDate, formatPrice } from "@/lib/format";
 import { useOrderByIdQuery } from "@/hooks/useOrders";
-import { IProduct } from "@/types/api";
+import { Product } from "@/types/api";
 
 const STATUS_TONE: Record<string, BadgeTone> = {
   pending: "warning",
@@ -141,14 +141,10 @@ export default function OrderDetail() {
             </Text>
 
             {order.products.map((line, index) => {
-              const product =
-                typeof line.product === "object" ? (line.product as IProduct) : null;
+              const product = typeof line.product === "object" ? (line.product as Product) : null;
 
               return (
-                <View
-                  key={index}
-                  style={[styles.itemRow, index > 0 && styles.itemRowDivided]}
-                >
+                <View key={index} style={[styles.itemRow, index > 0 && styles.itemRowDivided]}>
                   <View style={styles.thumb}>
                     {product ? (
                       <Image

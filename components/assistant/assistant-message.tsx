@@ -8,16 +8,16 @@ import Badge from "@/components/ui/badge";
 import Text from "@/components/ui/text";
 import { colors, radius } from "@/constant/color";
 import { formatPrice } from "@/lib/format";
-import type { TAssistantMessage, TAssistantProduct } from "@/types/assistant";
+import type { AssistantMessage, AssistantProduct } from "@/types/assistant";
 
 type AssistantMessageProps = {
-  message: TAssistantMessage;
+  message: AssistantMessage;
   isPending?: boolean;
-  onProductPress: (product: TAssistantProduct) => void;
+  onProductPress: (product: AssistantProduct) => void;
 };
 
 type AssistantProductCardProps = {
-  product: TAssistantProduct;
+  product: AssistantProduct;
   onPress: () => void;
 };
 
@@ -101,7 +101,7 @@ function TypingIndicator() {
   );
 }
 
-export function AssistantMessage({
+export function AssistantMessageBubble({
   message,
   isPending = false,
   onProductPress,
@@ -131,7 +131,7 @@ export function AssistantMessage({
       <View style={styles.assistantContent}>
         {message.content ? (
           <View style={[styles.bubble, message.error && styles.errorBubble]}>
-            <Text size={14} style={styles.messageText}>
+            <Text size={14} style={styles.messageText} accessibilityLiveRegion="polite">
               {message.content}
             </Text>
           </View>

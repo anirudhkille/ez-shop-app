@@ -1,4 +1,4 @@
-export interface IUser {
+export type User = {
   _id: string;
   name?: string;
   email: string;
@@ -7,48 +7,48 @@ export interface IUser {
   role: string;
   isEmailVerified: boolean;
   isProfileCompleted: boolean;
-}
+};
 
-export interface ICategory {
+export type Category = {
   _id: string;
   name: string;
   slug: string;
   image: string;
-}
+};
 
-export interface IVariantSize {
+export type VariantSize = {
   size: string;
   stock: number;
   sku: string;
   price: number;
   discountPrice: number;
-}
+};
 
-export interface IVariant {
+export type Variant = {
   _id: string;
   color: string;
   colorCode: string;
   images: string[];
-  sizes: IVariantSize[];
-}
+  sizes: VariantSize[];
+};
 
-export interface IProductFacets {
+export type ProductFacets = {
   price: { min: number; max: number };
   sizes: string[];
   colors: { label: string; hex: string }[];
   ratings: number[];
-}
+};
 
-export interface IProduct {
+export type Product = {
   _id: string;
   name: string;
   slug: string;
   description: string;
-  category: ICategory | string;
+  category: Category | string;
   price: number;
   discountPrice: number;
   image: string;
-  variants: IVariant[];
+  variants: Variant[];
   gender: "men" | "women" | "unisex";
   stock: number;
   isFeatured: boolean;
@@ -58,28 +58,28 @@ export interface IProduct {
   tag: string;
   publish: boolean;
   createdAt: string;
-}
+};
 
-export interface ICartProduct {
+export type CartProduct = {
   _id: string;
-  product: IProduct | string;
+  product: Product | string;
   variantId?: string;
   size?: string;
   quantity: number;
   priceAtPurchase: number;
   discountPriceAtPurchase?: number;
-}
+};
 
-export interface ICart {
+export type Cart = {
   _id: string;
   user: string;
-  products: ICartProduct[];
+  products: CartProduct[];
   subtotal: number;
   discountTotal: number;
   total: number;
-}
+};
 
-export interface IAddress {
+export type Address = {
   _id: string;
   user: string;
   label: "Home" | "Work" | "Other";
@@ -92,21 +92,21 @@ export interface IAddress {
   state: string;
   country: string;
   isDefault: boolean;
-}
+};
 
-export interface IOrderProduct {
-  product: string | IProduct;
+export type OrderProduct = {
+  product: string | Product;
   quantity: number;
   price: number;
-}
+};
 
-export interface IOrder {
+export type Order = {
   _id: string;
   user?: string;
   name?: string;
   email?: string;
   phone?: string;
-  products: IOrderProduct[];
+  products: OrderProduct[];
   address: {
     name: string;
     addressLine1: string;
@@ -127,80 +127,85 @@ export interface IOrder {
   sessionId?: string;
   orderStatus: "processing" | "shipped" | "delivered";
   createdAt: string;
-}
+};
 
-export interface IReview {
+export type ReviewUser = {
+  _id: string;
+  name?: string;
+};
+
+export type Review = {
   _id: string;
   product: string;
-  user: string;
+  user: string | ReviewUser;
   rating: number;
   comment: string;
-}
+};
 
-export interface IWishlist {
+export type Wishlist = {
   _id: string;
   user: string;
-  products: string[] | IProduct[];
-}
+  products: string[] | Product[];
+};
 
 /** `/wishlist/details` resolves every saved id into a full product. */
-export interface IWishlistDetails {
+export type WishlistDetails = {
   _id: string;
   user: string;
-  products: IProduct[];
-}
+  products: Product[];
+};
 
-export interface IPagination {
+export type Pagination = {
   total: number;
   page: number;
   limit: number;
   totalPages: number;
-}
+};
 
-export interface IMapboxSuggestion {
+export type MapboxSuggestion = {
   mapboxId: string;
   primaryText: string;
   secondaryText: string;
   fullAddress: string;
   featureType: string;
-}
+};
 
-export interface IResolvedAddress {
+export type ResolvedAddress = {
   addressLine1: string;
   city: string;
   state: string;
   zipCode: string;
   country: string;
-}
+};
 
-export interface IApiResponse<T = any> {
+export type ApiResponse<T = unknown> = {
   success: boolean;
   message: string;
   data?: T;
   token?: string;
-  pagination?: IPagination;
+  pagination?: Pagination;
   url?: string;
   orderId?: string;
   redirectUrl?: string;
-}
+};
 
-export interface ISignUp {
+export type SignUpPayload = {
   name: string;
   email: string;
   password: string;
-}
+};
 
-export interface ILogin {
+export type LoginPayload = {
   email: string;
   password: string;
-}
+};
 
-export interface IResetPassword {
+export type ResetPasswordPayload = {
   token: string;
   password: string;
-}
+};
 
-export interface IUpdateProfile {
+export type UpdateProfilePayload = {
   name?: string;
   phone?: string;
-}
+};
