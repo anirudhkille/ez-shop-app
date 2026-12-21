@@ -11,6 +11,7 @@ import {
   logoutUser,
 } from "@/api/user";
 import { useAuthStore } from "@/store/auth";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const useLoginMutation = () => {
   const setSession = useAuthStore((s) => s.setSession);
@@ -78,7 +79,7 @@ export const useResetPasswordMutation = () =>
 export const useProfileQuery = () => {
   const token = useAuthStore((s) => s.token);
   return useQuery({
-    queryKey: ["profile"],
+    queryKey: queryKeys.profile(),
     queryFn: () => getProfile(token),
     enabled: !!token,
   });
@@ -93,7 +94,7 @@ export const useUpdateProfileMutation = () => {
     mutationFn: (data: { name?: string; phone?: string }) => updateProfile(token, data),
     onSuccess: (data) => {
       if (data.data) setUser(data.data);
-      queryClient.invalidateQueries({ queryKey: ["profile"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.profile() });
     },
   });
 };
