@@ -10,7 +10,7 @@ import { colors, fonts, radius } from "@/constant/color";
 
 export type ButtonVariant = "primary" | "outline" | "ghost" | "destructive";
 
-interface ButtonProps {
+type ButtonProps = {
   text: string;
   onPress: () => void;
   variant?: ButtonVariant;
@@ -20,7 +20,7 @@ interface ButtonProps {
   size?: "sm" | "md" | "lg";
   style?: ViewStyle;
   accessibilityLabel?: string;
-}
+};
 
 export default function Button({
   text,

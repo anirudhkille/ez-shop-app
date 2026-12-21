@@ -22,9 +22,9 @@ import {
 import Text from "@/components/ui/text";
 import { colors, fonts, radius } from "@/constant/color";
 import { MAX_MESSAGE_LENGTH, useAssistantChat } from "@/hooks/useAssistantChat";
-import type { TAssistantProduct } from "@/types/assistant";
+import type { AssistantProduct } from "@/types/assistant";
 
-import { AssistantMessage } from "./assistant-message";
+import { AssistantMessageBubble } from "./assistant-message";
 
 type ShoppingAssistantProps = {
   bottomOffset: number;
@@ -72,7 +72,7 @@ export default function ShoppingAssistant({ bottomOffset }: ShoppingAssistantPro
   }, []);
 
   const handleProductPress = useCallback(
-    (product: TAssistantProduct) => {
+    (product: AssistantProduct) => {
       setOpen(false);
       router.push(`/product/${product.slug}/${product._id}`);
     },
@@ -195,7 +195,7 @@ export default function ShoppingAssistant({ bottomOffset }: ShoppingAssistantPro
               ) : (
                 <View style={styles.messages}>
                   {messages.map((message, index) => (
-                    <AssistantMessage
+                    <AssistantMessageBubble
                       key={message.id}
                       message={message}
                       isPending={isStreaming && index === messages.length - 1}

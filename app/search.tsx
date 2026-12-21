@@ -12,7 +12,7 @@ import { PackageIcon } from "@/assets/icons/package-icon";
 import { colors, fonts, radius } from "@/constant/color";
 import { GRID_WINDOW } from "@/constant/list";
 import { useSearchProductsQuery } from "@/hooks/useProducts";
-import { IProduct } from "@/types/api";
+import { Product } from "@/types/api";
 
 export default function SearchScreen() {
   const router = useRouter();
@@ -30,7 +30,7 @@ export default function SearchScreen() {
   }, [query]);
 
   const { data, isLoading } = useSearchProductsQuery(debounced);
-  const results: IProduct[] = data?.data || [];
+  const results: Product[] = data?.data || [];
 
   const hasQuery = debounced.length > 0;
 
@@ -43,10 +43,7 @@ export default function SearchScreen() {
           <View style={styles.field}>
             <SearchIcon color={colors.muted} size={18} />
             <TextInput
-              style={[
-                styles.input,
-                Platform.OS === "web" && ({ outlineStyle: "none" } as object),
-              ]}
+              style={[styles.input, Platform.OS === "web" && ({ outlineStyle: "none" } as object)]}
               placeholder="Search products"
               placeholderTextColor={colors.subtle}
               value={query}

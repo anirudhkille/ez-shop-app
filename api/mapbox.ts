@@ -1,5 +1,5 @@
 import { apiClient } from "./client";
-import { IApiResponse, IMapboxSuggestion, IResolvedAddress } from "@/types/api";
+import { ApiResponse, MapboxSuggestion, ResolvedAddress } from "@/types/api";
 
 const MIN_QUERY_LENGTH = 3;
 
@@ -15,12 +15,12 @@ export const suggestAddresses = async (
   query: string,
   sessionToken: string,
   signal?: AbortSignal
-): Promise<IMapboxSuggestion[]> => {
+): Promise<MapboxSuggestion[]> => {
   const trimmed = query.trim();
   if (trimmed.length < MIN_QUERY_LENGTH) return [];
 
   const params = new URLSearchParams({ q: trimmed, sessionToken });
-  const response = await apiClient<IApiResponse<IMapboxSuggestion[]>>(
+  const response = await apiClient<ApiResponse<MapboxSuggestion[]>>(
     `/mapbox/suggest?${params.toString()}`,
     { signal }
   );
@@ -31,11 +31,11 @@ export const suggestAddresses = async (
 export const retrieveAddress = async (
   mapboxId: string,
   sessionToken: string
-): Promise<IResolvedAddress> => {
+): Promise<ResolvedAddress> => {
   const params = new URLSearchParams({ sessionToken });
-  const response = await apiClient<IApiResponse<IResolvedAddress>>(
+  const response = await apiClient<ApiResponse<ResolvedAddress>>(
     `/mapbox/retrieve/${encodeURIComponent(mapboxId)}?${params.toString()}`
   );
 
-  return response.data as IResolvedAddress;
+  return response.data as ResolvedAddress;
 };

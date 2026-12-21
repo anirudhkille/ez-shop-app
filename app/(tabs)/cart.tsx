@@ -1,5 +1,12 @@
 import React, { useState } from "react";
-import { ActivityIndicator, FlatList, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import Toast from "react-native-toast-message";
@@ -31,7 +38,7 @@ import { usePlaceCODOrderMutation } from "@/hooks/useOrders";
 import { useCreatePaymentIntentMutation, useAbandonPaymentMutation } from "@/hooks/usePayment";
 import { useStripe, billingCollectionConfig } from "@/lib/stripe";
 import { useAuthStore } from "@/store/auth";
-import { ICartProduct, IProduct, IAddress } from "@/types/api";
+import { CartProduct, Product, Address } from "@/types/api";
 
 /** Stripe wants E.164; Indian numbers are usually saved with spaces. */
 function toE164(value?: string) {
@@ -67,9 +74,9 @@ const DELIVERY_OPTIONS = [
 
 type CheckoutStep = "address" | "delivery" | "payment" | "confirming" | "success";
 
-function getProduct(item: ICartProduct): IProduct | null {
+function getProduct(item: CartProduct): Product | null {
   if (!item.product) return null;
-  if (typeof item.product === "object") return item.product as IProduct;
+  if (typeof item.product === "object") return item.product as Product;
   return null;
 }
 
@@ -126,7 +133,7 @@ export default function Cart() {
 
   const cart = cartResponse?.data;
   const addresses = addressesResponse?.data ?? [];
-  const cartItems: ICartProduct[] = cart?.products ?? [];
+  const cartItems: CartProduct[] = cart?.products ?? [];
 
   const openCheckout = () => {
     setSelectedAddressId(null);
@@ -146,13 +153,13 @@ export default function Cart() {
   // Derived rather than synced: a brand-new address lands in the query cache
   // while the sheet is closed, and it must be selectable on return.
   const addressId =
-    selectedAddressId && addresses.some((a: IAddress) => a._id === selectedAddressId)
+    selectedAddressId && addresses.some((a: Address) => a._id === selectedAddressId)
       ? selectedAddressId
-      : (addresses.find((a: IAddress) => a.isDefault)?._id ?? addresses[0]?._id ?? null);
+      : (addresses.find((a: Address) => a.isDefault)?._id ?? addresses[0]?._id ?? null);
 
-  const selectedAddress = addresses.find((a: IAddress) => a._id === addressId);
+  const selectedAddress = addresses.find((a: Address) => a._id === addressId);
 
-  const handleQuantityChange = (item: ICartProduct, delta: number) => {
+  const handleQuantityChange = (item: CartProduct, delta: number) => {
     const newQty = item.quantity + delta;
     if (newQty <= 0) {
       removeFromCart(item._id);
@@ -192,7 +199,7 @@ export default function Cart() {
             setError(errorMessage(cause, "Failed to place order"));
             setCheckoutStep("payment");
           },
-        },
+        }
       );
       return;
     }
@@ -268,7 +275,7 @@ export default function Cart() {
           setError(errorMessage(cause, "Failed to start card payment"));
           setCheckoutStep("payment");
         },
-      },
+      }
     );
   };
 
@@ -316,7 +323,7 @@ export default function Cart() {
     </>
   );
 
-  const renderItem = ({ item }: { item: ICartProduct }) => {
+  const renderItem = ({ item }: { item: CartProduct }) => {
     const product = getProduct(item);
     const name = product?.name || "Product";
     const image = product?.image || "";
@@ -327,7 +334,12 @@ export default function Cart() {
       <View style={styles.item}>
         <View style={styles.itemImageWrap}>
           <PackageIcon color={colors.borderStrong} size={22} />
-          <Image source={image} style={StyleSheet.absoluteFill} contentFit="contain" transition={200} />
+          <Image
+            source={image}
+            style={StyleSheet.absoluteFill}
+            contentFit="contain"
+            transition={200}
+          />
         </View>
 
         <View style={styles.itemDetails}>
@@ -465,7 +477,7 @@ export default function Cart() {
               ) : (
                 <FlatList
                   data={addresses}
-                  keyExtractor={(a: IAddress) => a._id}
+                  keyExtractor={(a: Address) => a._id}
                   showsVerticalScrollIndicator={false}
                   contentContainerStyle={styles.sheetList}
                   renderItem={({ item }) => (
@@ -496,7 +508,11 @@ export default function Cart() {
               )}
 
               <View style={styles.sheetFooter}>
-                {error ? <Text color="destructive" align="center" size={13}>{error}</Text> : null}
+                {error ? (
+                  <Text color="destructive" align="center" size={13}>
+                    {error}
+                  </Text>
+                ) : null}
                 <Button
                   text="Continue"
                   onPress={() => setCheckoutStep("delivery")}
@@ -525,7 +541,11 @@ export default function Cart() {
                     selected={selectedDelivery === opt.key}
                     onPress={() => setSelectedDelivery(opt.key)}
                     trailing={
-                      <Text size={14} weight="600" color={opt.charge === 0 ? "success" : "foreground"}>
+                      <Text
+                        size={14}
+                        weight="600"
+                        color={opt.charge === 0 ? "success" : "foreground"}
+                      >
                         {opt.charge === 0 ? "Free" : formatPrice(opt.charge)}
                       </Text>
                     }
@@ -612,7 +632,11 @@ export default function Cart() {
               <View style={styles.sheetSummary}>{summaryRows}</View>
 
               <View style={styles.sheetFooter}>
-                {error ? <Text color="destructive" align="center" size={13}>{error}</Text> : null}
+                {error ? (
+                  <Text color="destructive" align="center" size={13}>
+                    {error}
+                  </Text>
+                ) : null}
                 <Button
                   text={paymentMethod === "cod" ? "Place order" : "Pay now"}
                   onPress={handlePlaceOrder}
@@ -638,7 +662,13 @@ export default function Cart() {
           {checkoutStep === "success" && (
             <View style={styles.sheetCenter}>
               <CircleCheckIcon color={colors.brand} size={56} />
-              <Text size={22} weight="700" variant="display" align="center" style={styles.successTitle}>
+              <Text
+                size={22}
+                weight="700"
+                variant="display"
+                align="center"
+                style={styles.successTitle}
+              >
                 Order placed
               </Text>
               <Text color="muted" align="center">

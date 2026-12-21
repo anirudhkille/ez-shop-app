@@ -1,11 +1,11 @@
 import { apiClient } from "./client";
 
-export interface PaymentIntentDetails {
+export type PaymentIntentDetails = {
   type: string;
   orderId: string;
   clientSecret: string;
   amount: number;
-}
+};
 
 export const createPaymentIntent = (
   token: string,

@@ -5,7 +5,7 @@ import { colors, fonts } from "@/constant/color";
 export type TextTone =
   "foreground" | "muted" | "subtle" | "brand" | "destructive" | "success" | "warning";
 
-interface TextProps {
+type TextProps = {
   children: ReactNode;
   /** Point size. Deliberately a plain number: the old fixed union meant every
    *  new scale step (10, 17, 26, 32) needed a type edit before it could be used. */
@@ -17,7 +17,7 @@ interface TextProps {
   variant?: "display" | "displaySemi" | "body";
   numberOfLines?: number;
   style?: TextStyle | TextStyle[];
-}
+};
 
 const toneColor: Record<TextTone, string> = {
   foreground: colors.foreground,

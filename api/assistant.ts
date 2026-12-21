@@ -2,27 +2,27 @@ import { fetch } from "expo/fetch";
 
 import { API_URL } from "@/api/client";
 import type {
-  TAssistantChatMessage,
-  TAssistantDoneEvent,
-  TAssistantErrorEvent,
-  TAssistantMetaEvent,
-  TAssistantStreamHandlers,
-  TAssistantTokenEvent,
+  AssistantChatMessage,
+  AssistantDoneEvent,
+  AssistantErrorEvent,
+  AssistantMetaEvent,
+  AssistantStreamHandlers,
+  AssistantTokenEvent,
 } from "@/types/assistant";
 
 export const ASSISTANT_ERROR_MESSAGE = "Something went wrong. Please try again.";
 
-type TErrorEnvelope = {
+type ErrorEnvelope = {
   message?: string;
   data?: { code?: string };
 };
 
-type TAssistantFrame = {
+type AssistantFrame = {
   event: string;
   data: string;
 };
 
-function parseFrame(frame: string): TAssistantFrame | null {
+function parseFrame(frame: string): AssistantFrame | null {
   let event = "message";
   const dataLines: string[] = [];
 
@@ -45,7 +45,7 @@ function parseFrame(frame: string): TAssistantFrame | null {
   return dataLines.length > 0 ? { event, data: dataLines.join("\n") } : null;
 }
 
-function dispatchFrame(frame: TAssistantFrame, handlers: TAssistantStreamHandlers) {
+function dispatchFrame(frame: AssistantFrame, handlers: AssistantStreamHandlers) {
   let payload: unknown;
 
   try {
@@ -56,23 +56,23 @@ function dispatchFrame(frame: TAssistantFrame, handlers: TAssistantStreamHandler
 
   switch (frame.event) {
     case "meta":
-      handlers.onMeta?.(payload as TAssistantMetaEvent);
+      handlers.onMeta?.(payload as AssistantMetaEvent);
       break;
     case "token":
-      handlers.onToken?.(payload as TAssistantTokenEvent);
+      handlers.onToken?.(payload as AssistantTokenEvent);
       break;
     case "done":
-      handlers.onDone?.(payload as TAssistantDoneEvent);
+      handlers.onDone?.(payload as AssistantDoneEvent);
       break;
     case "error":
-      handlers.onError?.(payload as TAssistantErrorEvent);
+      handlers.onError?.(payload as AssistantErrorEvent);
       break;
     default:
       break;
   }
 }
 
-function processFrame(frame: string, handlers: TAssistantStreamHandlers) {
+function processFrame(frame: string, handlers: AssistantStreamHandlers) {
   if (!frame.trim()) return;
 
   const parsed = parseFrame(frame);
@@ -81,7 +81,7 @@ function processFrame(frame: string, handlers: TAssistantStreamHandlers) {
 
 async function readErrorMessage(response: Awaited<ReturnType<typeof fetch>>): Promise<string> {
   try {
-    const envelope = (await response.json()) as TErrorEnvelope;
+    const envelope = (await response.json()) as ErrorEnvelope;
     return envelope.message || ASSISTANT_ERROR_MESSAGE;
   } catch {
     return ASSISTANT_ERROR_MESSAGE;
@@ -89,8 +89,8 @@ async function readErrorMessage(response: Awaited<ReturnType<typeof fetch>>): Pr
 }
 
 export async function streamShoppingAssistant(
-  messages: TAssistantChatMessage[],
-  handlers: TAssistantStreamHandlers
+  messages: AssistantChatMessage[],
+  handlers: AssistantStreamHandlers
 ): Promise<void> {
   const response = await fetch(`${API_URL}/ai/shopping-assistant`, {
     method: "POST",

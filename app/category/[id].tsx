@@ -14,7 +14,7 @@ import { GRID_WINDOW } from "@/constant/list";
 import { titleCase } from "@/lib/format";
 import { useCategoriesQuery } from "@/hooks/useCategories";
 import { useFilteredProductsQuery } from "@/hooks/useProducts";
-import { IProduct } from "@/types/api";
+import { Product } from "@/types/api";
 
 export default function CategoryProductsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -31,10 +31,10 @@ export default function CategoryProductsScreen() {
 
   const { data, isLoading, isError, refetch } = useFilteredProductsQuery(
     { category: categoryId ?? "" },
-    { enabled: !!categoryId },
+    { enabled: !!categoryId }
   );
 
-  const products: IProduct[] = data?.data ?? [];
+  const products: Product[] = data?.data ?? [];
   const name = matches?.name ?? "Category";
 
   return (

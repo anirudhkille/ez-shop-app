@@ -3,13 +3,13 @@ import React from "react";
 import { colors, fonts, radius } from "@/constant/color";
 import Text from "./text";
 
-interface InputProps extends Omit<TextInputProps, "style"> {
+type InputProps = Omit<TextInputProps, "style"> & {
   label?: string;
   icon?: React.ReactNode;
   /** Rendered on the label row's trailing edge, e.g. a "Forgot password?" link. */
   labelAction?: React.ReactNode;
   error?: string;
-}
+};
 
 export default function Input({
   label,

@@ -1,7 +1,7 @@
 import { apiClient } from "./client";
-import { IApiResponse, IReview, IPagination } from "@/types/api";
+import { ApiResponse, Review, Pagination } from "@/types/api";
 
 export const getReviewsByProduct = (productId: string, page = 1, limit = 10) =>
-  apiClient<IApiResponse<IReview[]> & { pagination: IPagination }>(
+  apiClient<ApiResponse<Review[]> & { pagination: Pagination }>(
     `/review/${productId}?page=${page}&limit=${limit}`
   );

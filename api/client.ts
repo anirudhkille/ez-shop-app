@@ -19,9 +19,9 @@ const API_URL = resolveApiUrl();
 
 export { API_URL };
 
-interface FetchOptions extends RequestInit {
+type FetchOptions = RequestInit & {
   token?: string;
-}
+};
 
 export class ApiNetworkError extends Error {
   constructor(message: string) {

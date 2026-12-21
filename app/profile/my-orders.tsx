@@ -14,7 +14,7 @@ import { ChevronRightIcon } from "@/assets/icons/chevron-right-icon";
 import { colors, radius } from "@/constant/color";
 import { formatDate, formatPrice } from "@/lib/format";
 import { useMyOrdersQuery } from "@/hooks/useOrders";
-import { IOrder, IProduct } from "@/types/api";
+import { Order, Product } from "@/types/api";
 
 const STATUS_TONE: Record<string, BadgeTone> = {
   pending: "warning",
@@ -29,7 +29,7 @@ export default function MyOrders() {
   const router = useRouter();
   const { data, isLoading, isError, refetch, isRefetching } = useMyOrdersQuery(1);
 
-  const orders: IOrder[] = data?.data || [];
+  const orders: Order[] = data?.data || [];
 
   if (isLoading) {
     return (
@@ -96,8 +96,8 @@ export default function MyOrders() {
           }
           renderItem={({ item }) => {
             const thumbs = item.products
-              .map((line) => (typeof line.product === "object" ? (line.product as IProduct) : null))
-              .filter((p): p is IProduct => Boolean(p))
+              .map((line) => (typeof line.product === "object" ? (line.product as Product) : null))
+              .filter((p): p is Product => Boolean(p))
               .slice(0, 3);
 
             return (
@@ -124,7 +124,10 @@ export default function MyOrders() {
                 <View style={styles.cardBody}>
                   <View style={styles.thumbs}>
                     {thumbs.map((product, index) => (
-                      <View key={product._id} style={[styles.thumb, index > 0 && styles.thumbOverlap]}>
+                      <View
+                        key={product._id}
+                        style={[styles.thumb, index > 0 && styles.thumbOverlap]}
+                      >
                         <Image
                           source={product.image}
                           style={StyleSheet.absoluteFill}
@@ -151,8 +154,16 @@ export default function MyOrders() {
                 </View>
 
                 <View style={styles.badges}>
-                  <Badge label={item.orderStatus} tone={STATUS_TONE[item.orderStatus] ?? "neutral"} variant="soft" />
-                  <Badge label={item.paymentStatus} tone={STATUS_TONE[item.paymentStatus] ?? "neutral"} variant="soft" />
+                  <Badge
+                    label={item.orderStatus}
+                    tone={STATUS_TONE[item.orderStatus] ?? "neutral"}
+                    variant="soft"
+                  />
+                  <Badge
+                    label={item.paymentStatus}
+                    tone={STATUS_TONE[item.paymentStatus] ?? "neutral"}
+                    variant="soft"
+                  />
                 </View>
               </TouchableOpacity>
             );

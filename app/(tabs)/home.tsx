@@ -22,7 +22,7 @@ import { colors, radius } from "@/constant/color";
 import { titleCase } from "@/lib/format";
 import { useFeaturedProductsQuery, useBestSellersQuery } from "@/hooks/useProducts";
 import { useCategoriesQuery } from "@/hooks/useCategories";
-import { IProduct, ICategory } from "@/types/api";
+import { Product, Category } from "@/types/api";
 
 const GUTTER = 16;
 const GRID_GAP = 12;
@@ -34,7 +34,7 @@ function CategoryTile({
   width,
   onPress,
 }: {
-  category: ICategory;
+  category: Category;
   width: number;
   onPress: () => void;
 }) {
@@ -104,7 +104,7 @@ export default function Home() {
     setRefreshing(false);
   };
 
-  const openProduct = (product: IProduct) => router.push(`/product/${product.slug}/${product._id}`);
+  const openProduct = (product: Product) => router.push(`/product/${product.slug}/${product._id}`);
 
   const loading = featuredLoading && bestSellersLoading && categoriesLoading;
 

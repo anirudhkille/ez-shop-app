@@ -14,7 +14,7 @@ import Text from "@/components/ui/text";
 import { BrandLogo } from "@/assets/icons/brand-logo";
 import { displaySize } from "@/lib/responsive";
 
-interface AuthLayoutProps {
+type AuthLayoutProps = {
   children: ReactNode;
   heading: string;
   description: string;
@@ -23,7 +23,7 @@ interface AuthLayoutProps {
   /** Orange action, e.g. "Create account". */
   action: string;
   href: "/login" | "/signup";
-}
+};
 
 export function OrDivider({ label = "or" }: { label?: string }) {
   return (
@@ -75,7 +75,12 @@ export default function AuthLayout({
           </View>
 
           <View style={styles.headingBlock}>
-            <Text size={displaySize(34, width)} weight="700" variant="display" style={styles.heading}>
+            <Text
+              size={displaySize(34, width)}
+              weight="700"
+              variant="display"
+              style={styles.heading}
+            >
               {heading.toUpperCase()}
             </Text>
             <Text size={14} color="muted" style={styles.description}>

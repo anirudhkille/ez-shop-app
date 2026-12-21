@@ -2,18 +2,18 @@ import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { IUser } from "@/types/api";
+import { User } from "@/types/api";
 
-interface AuthStore {
+type AuthStore = {
   /** Access token: memory only, never written to disk. */
   token: string;
   refreshToken: string;
-  user: IUser | null;
-  setSession: (session: { token: string; refreshToken?: string; user?: IUser | null }) => void;
+  user: User | null;
+  setSession: (session: { token: string; refreshToken?: string; user?: User | null }) => void;
   setToken: (token: string) => void;
-  setUser: (user: IUser) => void;
+  setUser: (user: User) => void;
   clearAuth: () => void;
-}
+};
 
 // SecureStore has no web implementation, and the app also runs in a browser
 // during development. Only the refresh token is persisted either way; the web
@@ -53,7 +53,7 @@ export const useAuthStore = create<AuthStore>()(
           user: user ?? state.user,
         })),
       setToken: (token: string) => set({ token }),
-      setUser: (user: IUser) => set({ user }),
+      setUser: (user: User) => set({ user }),
       clearAuth: () => set({ token: "", refreshToken: "", user: null }),
     }),
     {

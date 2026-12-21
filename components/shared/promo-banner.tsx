@@ -7,9 +7,9 @@ import Badge from "@/components/ui/badge";
 import { colors, radius } from "@/constant/color";
 import { displaySize } from "@/lib/responsive";
 
-interface Props {
+type PromoBannerProps = {
   onPress?: () => void;
-}
+};
 
 /**
  * Home hero.
@@ -20,7 +20,7 @@ interface Props {
  * and the block is shorter so it no longer dominates the feed before the
  * first shelf of products.
  */
-export default function PromoBanner({ onPress }: Props) {
+export default function PromoBanner({ onPress }: PromoBannerProps) {
   const { width } = useWindowDimensions();
 
   return (

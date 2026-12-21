@@ -6,7 +6,7 @@ import Text from "@/components/ui/text";
 import { BrandLogo } from "@/assets/icons/brand-logo";
 import { displaySize } from "@/lib/responsive";
 
-interface ScreenHeaderProps {
+type ScreenHeaderProps = {
   title: string;
   subtitle?: string;
   /** Trailing control, e.g. an icon button. */
@@ -15,7 +15,7 @@ interface ScreenHeaderProps {
   eyebrow?: string;
   /** Shows the EZ Shop mark beside the title, matching the web storefront. */
   logo?: boolean;
-}
+};
 
 /**
  * In-content heading for the five tab screens. The tab navigator runs with
