@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   FlatList,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   TouchableOpacity,
@@ -377,6 +378,7 @@ export default function Shop() {
   const [debounced, setDebounced] = useState("");
   const [filters, setFilters] = useState<ShopFilters>(DEFAULT_FILTERS);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -454,6 +456,15 @@ export default function Shop() {
 
   const loadMore = () => {
     if (!searching && hasNextPage && !isFetchingNextPage) fetchNextPage();
+  };
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await (searching ? refetchSearch() : refetchFiltered());
+    } finally {
+      setRefreshing(false);
+    }
   };
 
   const resetAll = () => {
@@ -598,6 +609,13 @@ export default function Shop() {
             contentContainerStyle={styles.gridContent}
             keyboardShouldPersistTaps="handled"
             {...GRID_WINDOW}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={onRefresh}
+                tintColor={colors.brand}
+              />
+            }
             renderItem={({ item }) => (
               <ProductCard product={item} onPress={() => openProduct(item)} />
             )}
@@ -632,6 +650,13 @@ export default function Shop() {
           columnWrapperStyle={styles.gridRow}
           contentContainerStyle={styles.gridContent}
           {...GRID_WINDOW}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor={colors.brand}
+            />
+          }
           renderItem={({ item }) => (
             <ProductCard product={item} onPress={() => openProduct(item)} />
           )}
