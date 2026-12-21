@@ -154,7 +154,13 @@ export default function ShoppingAssistant({ bottomOffset }: ShoppingAssistantPro
               contentContainerStyle={styles.scrollContent}
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
-              onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}
+              onContentSizeChange={() => {
+                // Only follow new content; on the empty state this would
+                // scroll the heading under the header when the keyboard opens.
+                if (messages.length > 0) {
+                  scrollRef.current?.scrollToEnd({ animated: true });
+                }
+              }}
             >
               {messages.length === 0 ? (
                 <View style={styles.empty}>
