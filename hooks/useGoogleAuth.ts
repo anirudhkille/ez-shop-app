@@ -1,21 +1,45 @@
 import { useState } from "react";
-import {
-  GoogleSignin,
-  isErrorWithCode,
-  statusCodes,
-} from "@react-native-google-signin/google-signin";
+import { TurboModuleRegistry } from "react-native";
 import Toast from "react-native-toast-message";
 
 import { postGoogleMobile } from "@/api/user";
 import { useAuthStore } from "@/store/auth";
 
+type GoogleSigninApi = typeof import("@react-native-google-signin/google-signin");
+
 const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+
+/**
+ * Expo Go (and any binary without the native module) cannot load the Google
+ * Sign-In package: it throws while being evaluated. Check the turbo module
+ * first, then import lazily so the rest of the app still runs.
+ */
+export const isGoogleSigninAvailable = TurboModuleRegistry.get("RNGoogleSignin") !== null;
+
+let loadedGoogleSignin: GoogleSigninApi | null | undefined;
+
+const loadGoogleSignin = async (): Promise<GoogleSigninApi | null> => {
+  if (loadedGoogleSignin !== undefined) return loadedGoogleSignin;
+
+  if (!isGoogleSigninAvailable) {
+    loadedGoogleSignin = null;
+    return loadedGoogleSignin;
+  }
+
+  try {
+    loadedGoogleSignin = await import("@react-native-google-signin/google-signin");
+  } catch {
+    loadedGoogleSignin = null;
+  }
+
+  return loadedGoogleSignin;
+};
 
 let configured = false;
 
-const configure = () => {
+const configure = (google: GoogleSigninApi) => {
   if (configured || !webClientId) return;
-  GoogleSignin.configure({ webClientId });
+  google.GoogleSignin.configure({ webClientId });
   configured = true;
 };
 
@@ -34,8 +58,16 @@ export const useGoogleLogin = () => {
       return;
     }
 
-    configure();
+    const google = await loadGoogleSignin();
+    if (!google) {
+      Toast.show({ type: "error", text1: "Google sign-in is not available in this build" });
+      return;
+    }
+
+    configure(google);
     setPending(true);
+
+    const { GoogleSignin, isErrorWithCode, statusCodes } = google;
 
     try {
       await GoogleSignin.hasPlayServices();
