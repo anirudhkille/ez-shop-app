@@ -30,8 +30,37 @@ export class ApiNetworkError extends Error {
   }
 }
 
+export type ApiErrorDetail = { field?: string; message?: string };
+
+/** A server rejection with the HTTP metadata screens may branch on. */
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code?: string;
+  readonly details?: ApiErrorDetail[];
+
+  constructor(
+    message: string,
+    options: { status: number; code?: string; details?: ApiErrorDetail[] }
+  ) {
+    super(message);
+    this.name = "ApiError";
+    this.status = options.status;
+    this.code = options.code;
+    this.details = options.details;
+  }
+}
+
+type ApiErrorBody = {
+  message?: string;
+  code?: string;
+  data?: { code?: string; details?: ApiErrorDetail[] };
+};
+
+const asErrorBody = (body: unknown): ApiErrorBody =>
+  body !== null && typeof body === "object" ? (body as ApiErrorBody) : {};
+
 /** Proxies return HTML and deletes return no body, so JSON cannot be assumed. */
-const readBody = async (res: Response): Promise<any> => {
+const readBody = async (res: Response): Promise<unknown> => {
   const text = await res.text();
   if (!text) return null;
 
@@ -72,7 +101,9 @@ const requestNewToken = async (): Promise<boolean> => {
       return false;
     }
 
-    const body = await readBody(res);
+    const body = (await readBody(res)) as {
+      data?: { token?: string; refreshToken?: string };
+    } | null;
     const token: string | undefined = body?.data?.token;
     if (!token) return false;
 
@@ -143,20 +174,24 @@ export async function apiClient<T = unknown>(
     // leaving the user on a screen that only shows a failed request.
     if (res.status === 401 && token) {
       useAuthStore.getState().clearAuth();
-      throw new ApiAuthError(data?.message || "Your session has expired. Please sign in again.");
+      throw new ApiAuthError(
+        asErrorBody(data).message || "Your session has expired. Please sign in again."
+      );
     }
+
+    const errorBody = asErrorBody(data);
 
     // "Validation failed" alone tells the user nothing; surface the first field.
-    const details = data?.data?.details as
-      | Array<{ field?: string; message?: string }>
-      | undefined;
-    const detail = details?.[0];
+    const detail = errorBody.data?.details?.[0];
+    const message = detail?.message
+      ? `${detail.message}${detail.field ? ` (${detail.field})` : ""}`
+      : errorBody.message || `Request failed (${res.status})`;
 
-    if (detail?.message) {
-      throw new Error(`${detail.message}${detail.field ? ` (${detail.field})` : ""}`);
-    }
-
-    throw new Error(data?.message || `Request failed (${res.status})`);
+    throw new ApiError(message, {
+      status: res.status,
+      code: errorBody.data?.code ?? errorBody.code,
+      details: errorBody.data?.details,
+    });
   }
 
   return data as T;

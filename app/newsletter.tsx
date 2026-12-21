@@ -12,6 +12,7 @@ import { CircleCheckIcon } from "@/assets/icons/circle-check-icon";
 import { colors, radius } from "@/constant/color";
 import { useSubscribeNewsletterMutation } from "@/hooks/useNewsletter";
 import { useAuthStore } from "@/store/auth";
+import { errorMessage } from "@/lib/errors";
 import { displaySize } from "@/lib/responsive";
 
 const PERKS = [
@@ -41,8 +42,8 @@ export default function Newsletter() {
         setSubscribed(true);
         Toast.show({ type: "success", text1: "You're on the list" });
       },
-      onError: (err: any) =>
-        Toast.show({ type: "error", text1: err?.message || "Could not subscribe" }),
+      onError: (err: unknown) =>
+        Toast.show({ type: "error", text1: errorMessage(err, "Could not subscribe") }),
     });
   };
 
@@ -65,12 +66,7 @@ export default function Newsletter() {
               Newsletter
             </Text>
 
-            <Text
-              size={displaySize(30, width)}
-              weight="700"
-              variant="display"
-              style={styles.title}
-            >
+            <Text size={displaySize(30, width)} weight="700" variant="display" style={styles.title}>
               STYLE DROPS, STRAIGHT TO YOUR INBOX
             </Text>
 

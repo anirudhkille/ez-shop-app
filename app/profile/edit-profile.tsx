@@ -10,6 +10,7 @@ import Button from "@/components/ui/button";
 import { ListSkeleton } from "@/components/ui/skeleton";
 import { colors, radius } from "@/constant/color";
 import { useProfileQuery, useUpdateProfileMutation } from "@/hooks/useUser";
+import { errorMessage } from "@/lib/errors";
 import { IUser } from "@/types/api";
 
 /**
@@ -33,9 +34,12 @@ function ProfileForm({ user }: { user: IUser }) {
       { name: name.trim(), phone: phone.trim() },
       {
         onSuccess: () => Toast.show({ type: "success", text1: "Profile updated" }),
-        onError: (err: any) =>
-          Toast.show({ type: "error", text1: err?.message || "Could not update your profile" }),
-      },
+        onError: (err: unknown) =>
+          Toast.show({
+            type: "error",
+            text1: errorMessage(err, "Could not update your profile"),
+          }),
+      }
     );
   };
 

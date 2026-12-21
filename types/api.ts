@@ -129,10 +129,15 @@ export interface IOrder {
   createdAt: string;
 }
 
+export interface IReviewUser {
+  _id: string;
+  name?: string;
+}
+
 export interface IReview {
   _id: string;
   product: string;
-  user: string;
+  user: string | IReviewUser;
   rating: number;
   comment: string;
 }
@@ -173,7 +178,7 @@ export interface IResolvedAddress {
   country: string;
 }
 
-export interface IApiResponse<T = any> {
+export interface IApiResponse<T = unknown> {
   success: boolean;
   message: string;
   data?: T;

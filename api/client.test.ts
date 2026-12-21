@@ -176,4 +176,22 @@ describe("apiClient", () => {
 
     await expect(apiClient("/login")).rejects.toThrow("Too many attempts");
   });
+
+  it("exposes status and code on ApiError", async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(409, {
+        success: false,
+        message: "Out of stock",
+        data: { code: "OUT_OF_STOCK" },
+      })
+    );
+
+    await expect(apiClient("/cart")).rejects.toEqual(
+      expect.objectContaining({
+        name: "ApiError",
+        status: 409,
+        code: "OUT_OF_STOCK",
+      })
+    );
+  });
 });

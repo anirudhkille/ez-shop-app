@@ -22,6 +22,7 @@ import { PlusIcon } from "@/assets/icons/plus-icon";
 import { PackageIcon } from "@/assets/icons/package-icon";
 import { colors, radius } from "@/constant/color";
 import { formatPrice, discountPercent } from "@/lib/format";
+import { errorMessage } from "@/lib/errors";
 import { useProductByIdQuery, useSimilarProductsQuery } from "@/hooks/useProducts";
 import { useToggleWishlistMutation, useWishlistQuery } from "@/hooks/useWishlist";
 import { useAddToCartMutation } from "@/hooks/useCart";
@@ -58,7 +59,7 @@ export default function ProductDetail() {
   const { data: wishlistData } = useWishlistQuery();
   const { mutate: addToCart, isPending: cartPending } = useAddToCartMutation();
 
-  const wishlistIds = (wishlistData?.data?.products ?? []).map((entry: any) =>
+  const wishlistIds = (wishlistData?.data?.products ?? []).map((entry) =>
     typeof entry === "string" ? entry : entry?._id
   );
   const saved = product ? wishlistIds.includes(product._id) : false;
@@ -84,8 +85,8 @@ export default function ProductDetail() {
       { productId: product._id, variantId: variant?._id, size: selectedSize, quantity },
       {
         onSuccess: () => Toast.show({ type: "success", text1: "Added to cart" }),
-        onError: (err: any) =>
-          Toast.show({ type: "error", text1: err?.message || "Could not add to cart" }),
+        onError: (err: unknown) =>
+          Toast.show({ type: "error", text1: errorMessage(err, "Could not add to cart") }),
       }
     );
   };
@@ -98,8 +99,8 @@ export default function ProductDetail() {
           type: "success",
           text1: saved ? "Removed from wishlist" : "Saved to wishlist",
         }),
-      onError: (err: any) =>
-        Toast.show({ type: "error", text1: err?.message || "Could not update wishlist" }),
+      onError: (err: unknown) =>
+        Toast.show({ type: "error", text1: errorMessage(err, "Could not update wishlist") }),
     });
   };
 
@@ -361,7 +362,7 @@ export default function ProductDetail() {
                     <View style={styles.reviewHead}>
                       <Text size={13} weight="600" numberOfLines={1} style={styles.reviewUser}>
                         {typeof review.user === "object"
-                          ? (review.user as any)?.name || "Customer"
+                          ? review.user.name || "Customer"
                           : "Customer"}
                       </Text>
                       <Stars rating={review.rating} size={11} compact />

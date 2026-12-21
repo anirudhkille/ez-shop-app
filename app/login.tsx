@@ -12,6 +12,7 @@ import GoogleButton from "@/components/ui/google-button";
 import Text from "@/components/ui/text";
 import AuthLayout, { OrDivider } from "@/layout/auth-layout";
 import { useLoginMutation } from "@/hooks/useUser";
+import { errorMessage } from "@/lib/errors";
 import { useGoogleLogin } from "@/hooks/useGoogleAuth";
 import { MailIcon } from "@/assets/icons/mail-icon";
 import { LockIcon } from "@/assets/icons/lock-icon";
@@ -41,10 +42,10 @@ export default function Login() {
         Toast.show({ type: "success", text1: data?.message || "Logged in" });
         router.replace("/home");
       },
-      onError: (error: any) => {
+      onError: (error: unknown) => {
         Toast.show({
           type: "error",
-          text1: error?.message || "Something went wrong",
+          text1: errorMessage(error, "Something went wrong"),
         });
       },
     });
