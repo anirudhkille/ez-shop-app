@@ -29,7 +29,10 @@ const secureStorage = {
       globalThis.localStorage?.setItem(key, value);
       return;
     }
-    await SecureStore.setItemAsync(key, value);
+    await SecureStore.setItemAsync(key, value, {
+      // Keep the refresh token off backups and unusable while locked.
+      keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+    });
   },
   removeItem: async (key: string) => {
     if (Platform.OS === "web") {
