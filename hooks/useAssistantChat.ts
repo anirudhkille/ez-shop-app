@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ASSISTANT_ERROR_MESSAGE, streamShoppingAssistant } from "@/api/assistant";
+import {
+  clearAssistantHistory,
+  loadAssistantHistory,
+  saveAssistantHistory,
+} from "@/lib/assistantHistory";
 import type { AssistantChatMessage, AssistantMessage } from "@/types/assistant";
 
 export const MAX_MESSAGE_LENGTH = 1000;
@@ -107,6 +112,7 @@ function useAssistantStream({
 export function useAssistantChat() {
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
   const messagesRef = useRef<AssistantMessage[]>([]);
   const abortRef = useRef<AbortController | null>(null);
@@ -214,7 +220,29 @@ export function useAssistantChat() {
     abortRef.current = null;
     updateMessages([]);
     finishStreaming();
+    void clearAssistantHistory();
   }, [finishStreaming, updateMessages]);
+
+  // Restore the previous conversation once per mount.
+  useEffect(() => {
+    let cancelled = false;
+
+    void loadAssistantHistory().then((stored) => {
+      if (cancelled) return;
+      if (messagesRef.current.length === 0 && stored.length > 0) updateMessages(stored);
+      setHydrated(true);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [updateMessages]);
+
+  // Persist settled messages only: streaming would write on every token.
+  useEffect(() => {
+    if (!hydrated || isStreaming) return;
+    void saveAssistantHistory(messages);
+  }, [hydrated, isStreaming, messages]);
 
   useEffect(() => {
     return () => {
